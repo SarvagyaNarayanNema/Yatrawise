@@ -1,5 +1,5 @@
-import { DeepDestinationEnrichment } from './pilotDeepDestinationsA';
-import { REAL_DESTINATION_PHOTOS } from './realPlacePhotos';
+import type { DeepDestinationEnrichment } from './pilotDeepDestinationsA.ts';
+import { REAL_DESTINATION_PHOTOS } from './realPlacePhotos.ts';
 
 const UPDATED = '2026-11-28';
 

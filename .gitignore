@@ -7,3 +7,7 @@ coverage/
 .env*
 !.env.example
 .yatra-wise-data/
+.playwright-cli/
+.gmp_cache/
+firebase-debug.log*
+server.js

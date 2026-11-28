@@ -10,7 +10,7 @@
         "email": { "type": "string", "format": "email", "maxLength": 180 },
         "homeCity": { "type": "string", "maxLength": 80 },
         "defaultCurrency": { "type": "string", "enum": ["INR", "USD", "EUR"] },
-        "preferredStyle": { "type": "string", "enum": ["backpacker", "comfort", "editorial"] },
+        "preferredStyle": { "type": "string", "enum": ["budget", "balanced", "comfort", "premium", "luxury"] },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
@@ -35,7 +35,7 @@
         "budgetStatus": { "type": "string", "enum": ["within_budget", "tight", "over_budget"] },
         "accommodationId": { "type": "string", "maxLength": 64 },
         "transportMode": { "type": "string", "enum": ["train", "flight", "bus", "car"] },
-        "travelStyle": { "type": "string", "enum": ["backpacker", "comfort", "editorial"] },
+        "travelStyle": { "type": "string", "enum": ["budget", "balanced", "comfort", "premium", "luxury"] },
         "notes": { "type": "string", "maxLength": 1500 },
         "itinerarySnapshot": { "type": "object" },
         "groupMemberNames": { "type": "array" },

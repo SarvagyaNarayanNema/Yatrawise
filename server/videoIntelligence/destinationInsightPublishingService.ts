@@ -1,18 +1,18 @@
-import { Destination } from '../../src/types/travel';
-import {
+import type { Destination } from '../../src/types/travel.ts';
+import type {
   DestinationInsightRecord,
   DestinationVideoIntelligencePayload,
   InsightPublishStatus,
   VideoAnalysisResultRecord,
   YouTubeVideoCandidate,
-} from '../../src/types/videoIntelligence';
+} from '../../src/types/videoIntelligence.ts';
 import {
   buildDateSeparationNote,
   determineOverallVerificationStatus,
-} from './destinationExperienceClassificationService';
-import { isGeminiApiConfigured } from './geminiVideoAnalysisService';
-import { VideoIntelligenceStore } from './videoIntelligenceStore';
-import { isYouTubeApiConfigured } from './youtubeDestinationDiscoveryService';
+} from './destinationExperienceClassificationService.ts';
+import { isGeminiApiConfigured } from './geminiVideoAnalysisService.ts';
+import type { VideoIntelligenceStore } from './videoIntelligenceStore.ts';
+import { isYouTubeApiConfigured } from './youtubeDestinationDiscoveryService.ts';
 
 /**
  * Publishes an analyzed YouTube travel video into `destination_insights` following:

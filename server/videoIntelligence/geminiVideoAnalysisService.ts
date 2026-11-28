@@ -1,13 +1,13 @@
 import { GoogleGenAI, Type } from '@google/genai';
-import { Destination } from '../../src/types/travel';
-import {
+import type { Destination } from '../../src/types/travel.ts';
+import type {
   DestinationInsightRecord,
   RawGeminiClaim,
   VideoAnalysisResultRecord,
   YouTubeVideoCandidate,
-} from '../../src/types/videoIntelligence';
-import { classifyVideoClaimsBundle } from './destinationExperienceClassificationService';
-import { VideoIntelligenceStore } from './videoIntelligenceStore';
+} from '../../src/types/videoIntelligence.ts';
+import { classifyVideoClaimsBundle } from './destinationExperienceClassificationService.ts';
+import type { VideoIntelligenceStore } from './videoIntelligenceStore.ts';
 
 const GEMINI_VIDEO_MODELS = ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'] as const;
 

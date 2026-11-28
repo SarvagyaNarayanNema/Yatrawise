@@ -1,11 +1,11 @@
-import {
+import type {
   ConditionScope,
   DestinationInsightRecord,
   ExperienceClassification,
   ExtractedTravelClaim,
   RawGeminiClaim,
   VerificationLabel,
-} from '../../src/types/videoIntelligence';
+} from '../../src/types/videoIntelligence.ts';
 
 /**
  * Parses timestamps like "02:15", "1:04:10", or "45s" safely into seconds and normalized MM:SS label.

@@ -1,14 +1,14 @@
-import {
+import type {
   CompletenessDetail,
   DataCompletenessStatus,
   Destination,
   DestinationCategory,
   IndiaRegion,
-} from '../types/travel';
-import { INDIA_STATES, INDIA_UNION_TERRITORIES } from './indiaRegionsAndStates';
-import { DeepDestinationEnrichment, PILOT_ENRICHMENTS_A } from './pilotDeepDestinationsA';
-import { PILOT_ENRICHMENTS_B } from './pilotDeepDestinationsB';
-import { getRealDestinationPhoto } from './realPlacePhotos';
+} from '../types/travel.ts';
+import { INDIA_STATES, INDIA_UNION_TERRITORIES } from './indiaRegionsAndStates.ts';
+import { type DeepDestinationEnrichment, PILOT_ENRICHMENTS_A } from './pilotDeepDestinationsA.ts';
+import { PILOT_ENRICHMENTS_B } from './pilotDeepDestinationsB.ts';
+import { getRealDestinationPhoto } from './realPlacePhotos.ts';
 
 interface RawCatalogSeed {
   id: string;

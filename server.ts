@@ -7,18 +7,18 @@ import { GoogleGenAI, Type } from '@google/genai';
 import {
   buildDestinationVideoIntelligencePayload,
   corroborateSafetyClaim,
-} from './server/videoIntelligence/destinationInsightPublishingService';
-import { isGeminiApiConfigured } from './server/videoIntelligence/geminiVideoAnalysisService';
+} from './server/videoIntelligence/destinationInsightPublishingService.ts';
+import { isGeminiApiConfigured } from './server/videoIntelligence/geminiVideoAnalysisService.ts';
 import {
   ScheduledVideoRefreshService,
   getCatalogDestinationById,
-} from './server/videoIntelligence/scheduledVideoRefreshService';
-import { getVideoIntelligenceStore } from './server/videoIntelligence/videoIntelligenceStore';
+} from './server/videoIntelligence/scheduledVideoRefreshService.ts';
+import { getVideoIntelligenceStore } from './server/videoIntelligence/videoIntelligenceStore.ts';
 import {
   isValidYouTubeVideoId,
   isYouTubeApiConfigured,
-} from './server/videoIntelligence/youtubeDestinationDiscoveryService';
-import { createMediaProxyRouter } from './server/mediaProxy';
+} from './server/videoIntelligence/youtubeDestinationDiscoveryService.ts';
+import { createMediaProxyRouter } from './server/mediaProxy.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

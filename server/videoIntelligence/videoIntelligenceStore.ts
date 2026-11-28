@@ -3,15 +3,15 @@ import path from 'path';
 import {
   INDIA_CATALOGUE_108,
   PILOT_DEEP_DESTINATION_IDS,
-} from '../../src/data/indiaCatalogue108';
-import {
+} from '../../src/data/indiaCatalogue108.ts';
+import type {
   DailyQuotaCounters,
   DestinationInsightRecord,
   DestinationRefreshMeta,
   VideoAnalysisResultRecord,
   VideoDiscoveryJobRecord,
   YouTubeVideoCandidate,
-} from '../../src/types/videoIntelligence';
+} from '../../src/types/videoIntelligence.ts';
 
 export interface VideoIntelligenceDatabaseState {
   schemaVersion: number;

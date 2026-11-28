@@ -1,12 +1,12 @@
-import {
+import type {
   DestinationPlace,
   FoodSpot,
   RealityReportItem,
   SeasonalityWindow,
   ShortVideoExperience,
   StayOption,
-} from '../types/travel';
-import { REAL_DESTINATION_PHOTOS } from './realPlacePhotos';
+} from '../types/travel.ts';
+import { REAL_DESTINATION_PHOTOS } from './realPlacePhotos.ts';
 
 export interface DeepDestinationEnrichment {
   dataLevel: 2 | 3;

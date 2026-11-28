@@ -1,25 +1,25 @@
 import {
   INDIA_CATALOGUE_108,
   PILOT_DEEP_DESTINATION_IDS,
-} from '../../src/data/indiaCatalogue108';
-import { Destination } from '../../src/types/travel';
-import {
+} from '../../src/data/indiaCatalogue108.ts';
+import type { Destination } from '../../src/types/travel.ts';
+import type {
   DestinationInsightRecord,
   VideoDiscoveryJobRecord,
   VideoIntelligenceMonitoringSnapshot,
-} from '../../src/types/videoIntelligence';
-import { publishDestinationInsight } from './destinationInsightPublishingService';
+} from '../../src/types/videoIntelligence.ts';
+import { publishDestinationInsight } from './destinationInsightPublishingService.ts';
 import {
   analyzeYouTubeVideoWithGemini,
   isGeminiApiConfigured,
-} from './geminiVideoAnalysisService';
-import { VideoIntelligenceStore } from './videoIntelligenceStore';
+} from './geminiVideoAnalysisService.ts';
+import { VideoIntelligenceStore } from './videoIntelligenceStore.ts';
 import {
   discoverYouTubeVideosForDestination,
   fetchSingleVideoMetadata,
   isValidYouTubeVideoId,
   isYouTubeApiConfigured,
-} from './youtubeDestinationDiscoveryService';
+} from './youtubeDestinationDiscoveryService.ts';
 
 const MAX_ANALYSIS_RETRIES = 2;
 const DESTINATION_MAP = new Map<string, Destination>(

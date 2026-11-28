@@ -1,6 +1,6 @@
-import { Destination } from '../../src/types/travel';
-import { YouTubeVideoCandidate } from '../../src/types/videoIntelligence';
-import { VideoIntelligenceStore } from './videoIntelligenceStore';
+import type { Destination } from '../../src/types/travel.ts';
+import type { YouTubeVideoCandidate } from '../../src/types/videoIntelligence.ts';
+import type { VideoIntelligenceStore } from './videoIntelligenceStore.ts';
 
 const YOUTUBE_API_BASE = 'https://www.googleapis.com/youtube/v3';
 export const YOUTUBE_SEARCH_QUOTA_COST = 100;

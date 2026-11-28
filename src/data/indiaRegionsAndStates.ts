@@ -1,4 +1,4 @@
-import { IndianStateRecord, IndianUnionTerritoryRecord, OriginCity } from '../types/travel';
+import type { IndianStateRecord, IndianUnionTerritoryRecord, OriginCity } from '../types/travel.ts';
 
 export const ORIGIN_CITIES: OriginCity[] = [
   { name: 'Delhi', state: 'Delhi', coordinates: { lat: 28.6139, lng: 77.209 } },

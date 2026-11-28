@@ -119,8 +119,11 @@ class BoundedImageCache {
 class ConcurrencyQueue {
   private active = 0;
   private queue: (() => void)[] = [];
+  private readonly maxConcurrent: number;
 
-  constructor(private readonly maxConcurrent: number) {}
+  constructor(maxConcurrent: number) {
+    this.maxConcurrent = maxConcurrent;
+  }
 
   async run<T>(task: () => Promise<T>): Promise<T> {
     if (this.active >= this.maxConcurrent) {
