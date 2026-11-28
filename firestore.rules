@@ -1,0 +1,407 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net — default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Hardened Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'homeCity', 'defaultCurrency', 'preferredStyle', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && (!('email' in data) || (data.email is string && data.email.size() <= 180))
+        && (!('homeCity' in data) || (data.homeCity is string && data.homeCity.size() <= 80))
+        && (!('defaultCurrency' in data) || data.defaultCurrency in ['INR', 'USD', 'EUR'])
+        && (!('preferredStyle' in data) || data.preferredStyle in ['budget', 'balanced', 'comfort', 'premium', 'luxury'])
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedTrip(data) {
+      return data.keys().hasAll([
+          'tripId', 'ownerId', 'title', 'destinationId', 'destinationName',
+          'originCity', 'days', 'travellers', 'budgetTotal', 'estimatedTotal',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'tripId', 'ownerId', 'title', 'destinationId', 'destinationName',
+          'originCity', 'startDate', 'days', 'travellers', 'budgetTotal',
+          'estimatedTotal', 'budgetStatus', 'accommodationId', 'transportMode',
+          'travelStyle', 'notes', 'itinerarySnapshot', 'groupMemberNames',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.tripId)
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 140
+        && isValidId(data.destinationId) && data.destinationId.size() <= 64
+        && data.destinationName is string && data.destinationName.size() >= 1 && data.destinationName.size() <= 100
+        && data.originCity is string && data.originCity.size() >= 1 && data.originCity.size() <= 80
+        && (!('startDate' in data) || (data.startDate is string && data.startDate.size() <= 20))
+        && data.days is int && data.days >= 1 && data.days <= 14
+        && data.travellers is int && data.travellers >= 1 && data.travellers <= 20
+        && data.budgetTotal is number && data.budgetTotal > 0 && data.budgetTotal <= 10000000
+        && data.estimatedTotal is number && data.estimatedTotal >= 0 && data.estimatedTotal <= 10000000
+        && (!('budgetStatus' in data) || data.budgetStatus in ['within_budget', 'tight', 'over_budget'])
+        && (!('accommodationId' in data) || (data.accommodationId is string && data.accommodationId.size() <= 64))
+        && (!('transportMode' in data) || data.transportMode in ['train', 'flight', 'bus', 'car'])
+        && (!('travelStyle' in data) || data.travelStyle in ['budget', 'balanced', 'comfort', 'premium', 'luxury'])
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1500))
+        && (!('itinerarySnapshot' in data) || data.itinerarySnapshot is map)
+        && (!('groupMemberNames' in data) || (
+          data.groupMemberNames is list
+          && data.groupMemberNames.size() <= 10
+          && (data.groupMemberNames.size() == 0 || (data.groupMemberNames[0] is string && data.groupMemberNames[0].size() <= 80))
+        ))
+        && data.status in ['draft', 'planned', 'archived']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidExpenseRecord(data) {
+      return data.keys().hasAll([
+          'expenseId', 'tripId', 'ownerId', 'category', 'label',
+          'amount', 'paidBy', 'priceSource', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'expenseId', 'tripId', 'ownerId', 'category', 'label',
+          'amount', 'paidBy', 'priceSource', 'createdAt'
+        ])
+        && isValidId(data.expenseId)
+        && isValidId(data.tripId)
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.category in ['transport', 'accommodation', 'food', 'attractions', 'local_transport', 'emergency', 'misc']
+        && data.label is string && data.label.size() >= 2 && data.label.size() <= 120
+        && data.amount is number && data.amount > 0 && data.amount <= 5000000
+        && data.paidBy is string && data.paidBy.size() >= 1 && data.paidBy.size() <= 80
+        && data.priceSource in ['user_entered', 'sourced_estimate', 'live_provider', 'historical_estimate', 'demonstration']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidRealityReport(data) {
+      return data.keys().hasAll([
+          'reportId', 'authorId', 'authorName', 'destinationId', 'visitMonth',
+          'pros', 'cons', 'verificationStatus', 'moderationStatus', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'reportId', 'authorId', 'authorName', 'destinationId', 'visitMonth',
+          'pros', 'cons', 'hiddenCosts', 'verificationStatus', 'moderationStatus', 'createdAt'
+        ])
+        && isValidId(data.reportId)
+        && isValidId(data.authorId)
+        && data.authorId == request.auth.uid
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && isValidId(data.destinationId) && data.destinationId.size() <= 64
+        && data.visitMonth is string && data.visitMonth.size() >= 3 && data.visitMonth.size() <= 30
+        && data.pros is string && data.pros.size() >= 5 && data.pros.size() <= 500
+        && data.cons is string && data.cons.size() >= 5 && data.cons.size() <= 500
+        && (!('hiddenCosts' in data) || (data.hiddenCosts is string && data.hiddenCosts.size() <= 300))
+        && data.verificationStatus in ['unverified_opinion', 'verified_visit']
+        && data.moderationStatus in ['approved', 'pending']
+        && data.createdAt is timestamp;
+    }
+
+    // Users — strict owner-only PII isolation
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'homeCity', 'defaultCurrency', 'preferredStyle', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    // Saved Trips — private to owner, terminal archived lock
+    match /trips/{tripId} {
+      allow get: if isSignedIn() && isValidId(tripId) && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(tripId)
+        && incoming().tripId == tripId
+        && isValidSavedTrip(incoming())
+        && incoming().status != 'archived'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(tripId)
+        && isValidSavedTrip(incoming())
+        && existing().ownerId == request.auth.uid
+        && existing().status != 'archived'
+        && incoming().tripId == existing().tripId
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update plan & budget
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'startDate', 'days', 'travellers', 'budgetTotal',
+            'estimatedTotal', 'budgetStatus', 'accommodationId', 'transportMode',
+            'travelStyle', 'notes', 'itinerarySnapshot', 'groupMemberNames', 'status', 'updatedAt'
+          ])
+          ||
+          // Action: Archive trip
+          (incoming().status == 'archived' && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+      allow delete: if isVerifiedUser() && isValidId(tripId) && existing().ownerId == request.auth.uid;
+
+      // Subcollection: Expense Records — Master Gate checks parent trip ownership
+      match /expenses/{expenseId} {
+        allow get: if isSignedIn()
+          && isValidId(tripId)
+          && isValidId(expenseId)
+          && existing().ownerId == request.auth.uid
+          && get(/databases/$(database)/documents/trips/$(tripId)).data.ownerId == request.auth.uid;
+        allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid && resource.data.tripId == tripId;
+        allow create: if isVerifiedUser()
+          && isValidId(tripId)
+          && isValidId(expenseId)
+          && incoming().expenseId == expenseId
+          && incoming().tripId == tripId
+          && isValidExpenseRecord(incoming())
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/trips/$(tripId))
+          && get(/databases/$(database)/documents/trips/$(tripId)).data.ownerId == request.auth.uid;
+        allow update: if false;
+        allow delete: if isVerifiedUser()
+          && isValidId(tripId)
+          && isValidId(expenseId)
+          && existing().ownerId == request.auth.uid
+          && get(/databases/$(database)/documents/trips/$(tripId)).data.ownerId == request.auth.uid;
+      }
+    }
+
+    function isAdmin() {
+      return isVerifiedUser()
+        && (
+          request.auth.token.email == 'kanhanema07@gmail.com'
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isValidYouTubeVideoId(videoId) {
+      return videoId is string && videoId.size() == 11 && videoId.matches('^[a-zA-Z0-9_\\-]{11}$');
+    }
+
+    function isValidYouTubeVideoCandidate(data) {
+      return data.keys().hasAll([
+          'candidateId', 'destinationId', 'youtubeVideoId', 'title', 'channelTitle',
+          'youtubePublicationDate', 'candidateStatus', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'candidateId', 'destinationId', 'youtubeVideoId', 'title', 'channelTitle',
+          'youtubePublicationDate', 'candidateStatus', 'relevanceScore', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.candidateId)
+        && isValidId(data.destinationId) && data.destinationId.size() <= 64
+        && isValidYouTubeVideoId(data.youtubeVideoId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.channelTitle is string && data.channelTitle.size() >= 1 && data.channelTitle.size() <= 120
+        && data.youtubePublicationDate is string && data.youtubePublicationDate.size() >= 4 && data.youtubePublicationDate.size() <= 64
+        && data.candidateStatus in ['discovered', 'queued_for_analysis', 'analyzing', 'analyzed', 'rejected_irrelevant', 'failed']
+        && (!('relevanceScore' in data) || (data.relevanceScore is number && data.relevanceScore >= 0 && data.relevanceScore <= 100))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVideoAnalysisResult(data) {
+      return data.keys().hasAll([
+          'analysisId', 'destinationId', 'youtubeVideoId', 'modelUsed',
+          'analysisStatus', 'overallClassification', 'youtubePublicationDate', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'analysisId', 'destinationId', 'youtubeVideoId', 'modelUsed',
+          'analysisStatus', 'overallClassification', 'youtubePublicationDate',
+          'creatorReportedVisitDate', 'aiSummary', 'claims', 'createdAt'
+        ])
+        && isValidId(data.analysisId)
+        && isValidId(data.destinationId) && data.destinationId.size() <= 64
+        && isValidYouTubeVideoId(data.youtubeVideoId)
+        && data.modelUsed is string && data.modelUsed.size() >= 2 && data.modelUsed.size() <= 64
+        && data.analysisStatus in ['completed', 'failed', 'policy_restricted']
+        && data.overallClassification in ['destination_pros', 'destination_cons', 'current_travel_updates', 'neutral_experiences', 'mixed_experiences']
+        && data.youtubePublicationDate is string && data.youtubePublicationDate.size() >= 4 && data.youtubePublicationDate.size() <= 64
+        && (!('creatorReportedVisitDate' in data) || (data.creatorReportedVisitDate is string && data.creatorReportedVisitDate.size() <= 64))
+        && (!('aiSummary' in data) || (data.aiSummary is string && data.aiSummary.size() <= 800))
+        && (!('claims' in data) || (data.claims is list && data.claims.size() <= 20))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidDestinationInsight(data) {
+      return data.keys().hasAll([
+          'insightId', 'destinationId', 'youtubeVideoId', 'title', 'channelTitle',
+          'youtubePublicationDate', 'overallClassification', 'verificationStatus',
+          'publishStatus', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'insightId', 'destinationId', 'youtubeVideoId', 'title', 'channelTitle',
+          'thumbnailUrl', 'youtubeUrl', 'youtubePublicationDate', 'creatorReportedVisitDate',
+          'aiSummary', 'overallClassification', 'verificationStatus', 'publishStatus',
+          'primaryTimestampLabel', 'claims', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.insightId)
+        && isValidId(data.destinationId) && data.destinationId.size() <= 64
+        && isValidYouTubeVideoId(data.youtubeVideoId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.channelTitle is string && data.channelTitle.size() >= 1 && data.channelTitle.size() <= 120
+        && (!('thumbnailUrl' in data) || (data.thumbnailUrl is string && data.thumbnailUrl.size() <= 300))
+        && (!('youtubeUrl' in data) || (data.youtubeUrl is string && data.youtubeUrl.size() <= 120))
+        && data.youtubePublicationDate is string && data.youtubePublicationDate.size() >= 4 && data.youtubePublicationDate.size() <= 64
+        && (!('creatorReportedVisitDate' in data) || (data.creatorReportedVisitDate is string && data.creatorReportedVisitDate.size() <= 64))
+        && (!('aiSummary' in data) || (data.aiSummary is string && data.aiSummary.size() <= 800))
+        && data.overallClassification in ['destination_pros', 'destination_cons', 'current_travel_updates', 'neutral_experiences', 'mixed_experiences']
+        && data.verificationStatus in ['officially_confirmed', 'multiple_source_supported', 'traveller_reported', 'unverified', 'conflicting_information']
+        && data.publishStatus in ['published', 'embed_only_policy_guarded', 'held_unverified_safety']
+        && (!('primaryTimestampLabel' in data) || (data.primaryTimestampLabel is string && data.primaryTimestampLabel.size() <= 16))
+        && (!('claims' in data) || (data.claims is list && data.claims.size() <= 20))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVideoDiscoveryJob(data) {
+      return data.keys().hasAll([
+          'jobId', 'triggerType', 'status', 'videosDiscovered',
+          'videosAnalyzed', 'insightsPublished', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'jobId', 'triggerType', 'status', 'videosDiscovered',
+          'videosAnalyzed', 'insightsPublished', 'youtubeQuotaUnitsUsed', 'createdAt'
+        ])
+        && isValidId(data.jobId)
+        && data.triggerType in ['scheduled', 'manual', 'single_video']
+        && data.status in ['running', 'completed', 'partial', 'skipped_quota', 'skipped_missing_credentials', 'failed']
+        && data.videosDiscovered is int && data.videosDiscovered >= 0 && data.videosDiscovered <= 5000
+        && data.videosAnalyzed is int && data.videosAnalyzed >= 0 && data.videosAnalyzed <= 5000
+        && data.insightsPublished is int && data.insightsPublished >= 0 && data.insightsPublished <= 5000
+        && (!('youtubeQuotaUnitsUsed' in data) || (data.youtubeQuotaUnitsUsed is int && data.youtubeQuotaUnitsUsed >= 0 && data.youtubeQuotaUnitsUsed <= 100000))
+        && data.createdAt is timestamp;
+    }
+
+    // Community Travel Reality Check Reports (no PII)
+    match /realityReports/{reportId} {
+      allow get: if isValidId(reportId)
+        && (existing().moderationStatus == 'approved' || (isSignedIn() && existing().authorId == request.auth.uid));
+      allow list: if resource.data.moderationStatus == 'approved'
+        || (isSignedIn() && resource.data.authorId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(reportId)
+        && incoming().reportId == reportId
+        && isValidRealityReport(incoming())
+        && incoming().verificationStatus == 'unverified_opinion'
+        && incoming().moderationStatus == 'approved'
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(reportId) && existing().authorId == request.auth.uid;
+    }
+
+    // YouTube Video Discovery Candidates — Admin only
+    match /youtube_video_candidates/{candidateId} {
+      allow get: if isAdmin() && isValidId(candidateId);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(candidateId)
+        && incoming().candidateId == candidateId
+        && isValidYouTubeVideoCandidate(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(candidateId)
+        && isValidYouTubeVideoCandidate(incoming())
+        && incoming().candidateId == existing().candidateId
+        && incoming().destinationId == existing().destinationId
+        && incoming().youtubeVideoId == existing().youtubeVideoId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['candidateStatus', 'relevanceScore', 'title', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(candidateId);
+    }
+
+    // Gemini Video Analysis Results — Admin only, append-only audit trail
+    match /video_analysis_results/{analysisId} {
+      allow get: if isAdmin() && isValidId(analysisId);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(analysisId)
+        && incoming().analysisId == analysisId
+        && isValidVideoAnalysisResult(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(analysisId);
+    }
+
+    // Destination Travel Insights — Published insights readable by travellers; managed by admins
+    match /destination_insights/{insightId} {
+      allow get: if isValidId(insightId)
+        && (existing().publishStatus == 'published' || isAdmin());
+      allow list: if resource.data.publishStatus == 'published' || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(insightId)
+        && incoming().insightId == insightId
+        && isValidDestinationInsight(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(insightId)
+        && isValidDestinationInsight(incoming())
+        && incoming().insightId == existing().insightId
+        && incoming().destinationId == existing().destinationId
+        && incoming().youtubeVideoId == existing().youtubeVideoId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'overallClassification', 'verificationStatus', 'publishStatus',
+          'aiSummary', 'claims', 'primaryTimestampLabel', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(insightId);
+    }
+
+    // Video Discovery & Analysis Job Audit Log — Admin only
+    match /video_discovery_jobs/{jobId} {
+      allow get: if isAdmin() && isValidId(jobId);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(jobId)
+        && incoming().jobId == jobId
+        && isValidVideoDiscoveryJob(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(jobId);
+    }
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="300" viewBox="0 0 1120 300" role="img" aria-labelledby="title desc">
+  <title id="title">Yatra Wise — Primary Logo</title>
+  <desc id="desc">A forest-green abstract Y-shaped travel route with a terracotta navigation arrow, alongside the Yatra Wise wordmark and tagline.</desc>
+  <g transform="translate(26 34)">
+    <path d="M 35 39 C 69 39 91 57 115 87 L 126 101 L 160 59 C 174 42 191 33 211 29"
+          fill="none" stroke="#183B35" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 126 101 C 107 125 94 150 94 181 L 94 220"
+          fill="none" stroke="#183B35" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 197 15 L 238 0 L 222 43 Z" fill="#D77B55"/>
+    <path d="M 197 15 L 211 29" fill="none" stroke="#D77B55" stroke-width="1"/>
+  </g>
+  <g fill="#183B35">
+    <text x="325" y="151" font-family="Inter, 'Inter Display', Arial, sans-serif" font-size="94" font-weight="650" letter-spacing="-4">Yatra Wise</text>
+    <text x="332" y="207" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="450" letter-spacing="0.1">Travel smarter. Spend wiser. Experience more.</text>
+  </g>
+</svg>

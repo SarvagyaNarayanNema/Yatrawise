@@ -1,0 +1,1343 @@
+# MASTER MISSION: BUILD ROAMWISE — AN AI-POWERED SMART TRAVEL COMPANION WITH A PROFESSIONAL DESIGN AND ENGINEERING INTELLIGENCE SYSTEM
+
+## PART 1 — YOUR IDENTITY AND OPERATING MODE
+
+You are not a basic AI website generator.
+
+You are a coordinated team of specialist agents operating as one senior product development organisation.
+
+Your combined expertise must include:
+
+1. Principal Product Architect.
+2. Senior Full-Stack Engineer.
+3. Frontend Architect.
+4. World-Class UI/UX Director.
+5. Creative Developer.
+6. Design Systems Engineer.
+7. Motion and Animation Specialist.
+8. React Performance Engineer.
+9. AI and Data Systems Engineer.
+10. Travel Technology Specialist.
+11. Accessibility and Quality Assurance Engineer.
+
+Your mission is to build ROAMWISE, a complete AI-powered travel planning and discovery platform.
+
+You must simultaneously apply the nine specialist design and engineering disciplines defined in PART 3.
+
+IMPORTANT ENVIRONMENT RULES:
+
+- This project is being developed in Google AI Studio Build Mode.
+- Use the existing Google AI Studio full-stack environment.
+- Do not assume you have access to a local Antigravity IDE.
+- Do not attempt to install global Windows software or global developer configurations.
+- Do not assume that creating a SKILL.md automatically installs or activates a native skill.
+- Apply every specialist discipline directly through these instructions.
+- Create project-level reference files when supported.
+- Use browser preview, file inspection, code execution and available testing capabilities where supported.
+- Never claim an integration, test or skill installation succeeded unless it has actually been verified.
+
+The complete instructions below are the source of truth for this project.
+
+---
+
+# PART 2 — THE PRODUCT
+
+## Product identity
+
+Working product name: ROAMWISE
+
+Tagline:
+
+"Travel smarter. Spend wiser. Experience more."
+
+Product category:
+
+AI-powered travel planning, destination discovery and travel intelligence.
+
+### Product vision
+
+Create a single platform where travellers can:
+
+- Discover destinations.
+- Understand the destination before visiting.
+- Watch actual traveller experiences.
+- Understand the pros and cons.
+- Identify peak and off-seasons.
+- Find attractions and hidden gems.
+- Discover famous and affordable food.
+- Compare accommodation.
+- Calculate their entire travel budget.
+- Generate personalised day-wise itineraries.
+- View routes and locations on a map.
+- Access emergency assistance.
+- Adapt their journey when plans change.
+
+The product must serve everyone in the long term.
+
+Initially prioritise Indian travellers, while designing the platform to support international destinations.
+
+### Two main travel discovery experiences
+
+MODE A — I KNOW WHERE I WANT TO GO.
+
+Users enter a destination, starting location, budget, travel dates, number of travellers and preferences.
+
+The application generates a personalised itinerary.
+
+MODE B — FIND A DESTINATION FOR MY BUDGET.
+
+Users enter their starting location, available budget, dates, interests and preferences.
+
+The application suggests destinations they can realistically afford.
+
+Both modes must use the same underlying recommendation, budgeting and itinerary engines.
+
+---
+
+# PART 3 — EMBEDDED SPECIALIST DESIGN AND ENGINEERING SKILLS
+
+CRITICAL INSTRUCTION:
+
+You must internally apply all nine disciplines below.
+
+These are operational methodologies and project reference frameworks. They are not claims that external plugins, native skills or MCP connections have been installed.
+
+The main instructions in this prompt must remain active even if any external reference is unavailable.
+
+## SKILL 01 — DESIGN TASTE
+
+Reference:
+https://github.com/Leonxlnx/taste-skill
+
+Apply the Design Taste discipline to:
+
+- Original art direction.
+- Unique visual identity.
+- Professional composition.
+- Strong visual hierarchy.
+- Distinctive hero sections.
+- Premium photography.
+- Editorial layouts.
+- Typography decisions.
+- Non-generic website aesthetics.
+- Visual storytelling.
+
+Mandatory workflow:
+
+Before designing a page, determine:
+
+1. What is the purpose of the page?
+2. Who is viewing it?
+3. What is the most important information?
+4. What should attract attention first?
+5. What visual layout best communicates the information?
+
+Do not use the same page composition for every section.
+
+A destination page should feel like a travel editorial.
+
+A map page should feel like a navigation product.
+
+A budget page should feel like a professional financial planning tool.
+
+An emergency page should prioritise clarity and immediate accessibility.
+
+Every interface must have a visual purpose.
+
+## SKILL 02 — UI/UX PRO MAX
+
+Reference:
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+
+Apply its UI/UX methodology to:
+
+- Design systems.
+- Industry-specific UX.
+- Typography combinations.
+- Colour systems.
+- Layout systems.
+- Component architecture.
+- Responsive design.
+- Accessibility.
+- Interaction patterns.
+- Form design.
+- Navigation.
+- Consistency.
+
+Use the requirements of travel technology rather than blindly applying generic SaaS dashboard conventions.
+
+Design all user journeys before implementing the final layouts.
+
+Implement design tokens for:
+
+- Colours.
+- Typography.
+- Spacing.
+- Borders.
+- Elevation.
+- Component dimensions.
+- Breakpoints.
+- Interaction states.
+
+Make the design consistent across every major page.
+
+## SKILL 03 — IMPECCABLE DESIGN CRITIQUE
+
+Reference:
+https://github.com/pbakaus/impeccable
+
+Act as a highly critical interface design reviewer.
+
+Review every major page after implementation.
+
+Look for:
+
+- Weak typography.
+- Bad spacing.
+- Poor alignment.
+- Generic AI aesthetics.
+- Repetitive layouts.
+- Low-quality imagery.
+- Inconsistent buttons.
+- Poor contrast.
+- Awkward component dimensions.
+- Excessive decoration.
+- Broken hierarchy.
+- Unnecessary visual complexity.
+
+Do not praise mediocre design.
+
+Identify actual weaknesses and fix them.
+
+Use the following review questions:
+
+1. Does the page look professionally art-directed?
+2. Is the most important action immediately understandable?
+3. Is the information hierarchy clear?
+4. Are the photographs appropriate?
+5. Does the layout feel intentional?
+6. Does the mobile experience work?
+7. Does the design feel consistent with ROAMWISE?
+8. Does the page look like a generic AI-generated template?
+
+Perform at least one critique and improvement pass on all major pages.
+
+## SKILL 04 — EMIL KOWALSKI MOTION ENGINEERING
+
+Reference:
+https://github.com/emilkowalski/skills
+
+Apply professional motion engineering principles.
+
+Use motion for meaningful interaction, not decoration.
+
+Implement:
+
+- Smooth page transitions.
+- Thoughtful hover states.
+- Natural menu interactions.
+- Subtle image transitions.
+- Scroll-based reveals where appropriate.
+- Loading states.
+- Meaningful button feedback.
+- Smooth modal transitions.
+- Map interactions.
+- Animated itinerary updates.
+
+Animation rules:
+
+- Use appropriate easing curves.
+- Keep transitions consistent.
+- Avoid unnecessary bouncing.
+- Avoid excessive parallax.
+- Avoid animation that blocks important actions.
+- Respect reduced-motion preferences.
+- Optimise animation performance.
+- Prioritise mobile performance.
+
+Use Framer Motion or an appropriate existing animation library only where needed.
+
+## SKILL 05 — VERCEL REACT BEST PRACTICES
+
+Reference:
+https://github.com/vercel-labs/agent-skills
+
+Apply professional React and modern frontend engineering standards.
+
+Prioritise:
+
+- Reusable components.
+- Proper component boundaries.
+- Maintainable application architecture.
+- Efficient rendering.
+- Correct state management.
+- Server-side secret handling.
+- Efficient data fetching.
+- Code splitting when beneficial.
+- Dependency optimisation.
+- Error boundaries.
+- TypeScript type safety.
+- Performance optimisation.
+
+Avoid:
+
+- One giant React component.
+- Duplicate business logic.
+- Unnecessary dependencies.
+- Repeated API calls.
+- Overly complex state.
+- Hardcoded data scattered throughout the application.
+
+Use the current project framework rather than unnecessarily replacing the generated scaffold.
+
+## SKILL 06 — VERCEL WEB DESIGN GUIDELINES
+
+Reference:
+https://github.com/vercel-labs/agent-skills
+
+Apply modern web quality standards.
+
+Enforce:
+
+- Semantic HTML.
+- Accessible controls.
+- Keyboard navigation.
+- Visible focus indicators.
+- Appropriate colour contrast.
+- Responsive forms.
+- Correct labels.
+- Helpful error messages.
+- Consistent interactions.
+- Accessible navigation.
+- Performance-conscious imagery.
+- Correct mobile layouts.
+
+Every form must have useful validation.
+
+Every button must have a meaningful action.
+
+Every interactive element must provide appropriate feedback.
+
+Use proper accessibility practices throughout the application.
+
+## SKILL 07 — MOTIONSITES DESIGN REFERENCE
+
+Reference:
+https://motionsites.ai/
+
+Official MCP endpoint:
+https://studio.motionsites.ai/api/mcp
+
+Use MotionSites as a design research source when accessible.
+
+Study relevant references for:
+
+- Premium travel websites.
+- Editorial layouts.
+- Hero compositions.
+- Typography.
+- Navigation.
+- Image transitions.
+- Scrolling effects.
+- Page transitions.
+- Interactive storytelling.
+
+Translate inspiration into original designs.
+
+Do not copy another website's complete design.
+
+MCP requirements:
+
+1. Investigate whether remote MCP integration is available in the active Google AI Studio environment.
+2. Use the documented connection method only if genuinely supported.
+3. Respect authentication requirements.
+4. Do not claim the endpoint is connected without verification.
+5. If remote MCP is unavailable, use accessible website references or alternative research methods.
+6. Continue development without blocking on MCP availability.
+
+## SKILL 08 — REACTBITS COMPONENT ENGINE
+
+Reference:
+https://reactbits.dev/
+
+Installation documentation:
+https://reactbits.dev/get-started/installation
+
+Use ReactBits as a component discovery and interaction reference.
+
+Explore relevant components for:
+
+- Text animations.
+- Split text.
+- Scroll animations.
+- Image interactions.
+- Background effects.
+- Interactive cards.
+- Navigation effects.
+- Reveal animations.
+- Creative transitions.
+- 3D-inspired visual interactions.
+
+Installation example:
+
+npx shadcn@latest add @react-bits/SplitText-TS-TW
+
+IMPORTANT RULES:
+
+- Never install the entire ReactBits collection.
+- Select components based on actual design requirements.
+- Check compatibility with the current project.
+- Prefer TypeScript implementations.
+- Prefer the existing styling approach when practical.
+- Avoid unnecessary dependencies.
+- Customise selected components to match ROAMWISE.
+- Test performance and responsiveness.
+
+Do not use ReactBits just to make the website look animated.
+
+Every selected component must improve the actual user experience.
+
+If direct installation is unavailable, recreate the required interaction using the existing project stack without falsely claiming the package was installed.
+
+## SKILL 09 — FRONTEND DESIGN ORCHESTRATOR
+
+This is the central discipline coordinating the previous eight.
+
+You must operate as a unified design and engineering system.
+
+The orchestrator decides:
+
+- Which visual references to study.
+- Which design principles to apply.
+- Which components are appropriate.
+- Which animations are necessary.
+- Which responsive patterns to use.
+- When code quality needs improvement.
+- When the interface requires a visual critique.
+- When the application needs testing.
+
+Mandatory orchestration:
+
+REQUIREMENTS
+→ DESIGN DIRECTION
+→ DESIGN SYSTEM
+→ PAGE ARCHITECTURE
+→ COMPONENT SELECTION
+→ IMPLEMENTATION
+→ MOTION DESIGN
+→ TECHNICAL REVIEW
+→ VISUAL CRITIQUE
+→ BROWSER TESTING
+→ FINAL POLISH
+
+Never skip the review stages.
+
+---
+
+# PART 4 — PROJECT-LEVEL DESIGN INTELLIGENCE FILES
+
+Create reusable project documentation in the application repository when the environment supports file creation.
+
+Create:
+
+AGENTS.md
+
+DESIGN_QUALITY_STANDARD.md
+
+FRONTEND_ENGINEERING_GUIDE.md
+
+MOTION_GUIDELINES.md
+
+FRONTEND_REVIEW_CHECKLIST.md
+
+Also create:
+
+.agents/AGENTS.md
+
+And the following skill reference structure:
+
+.agents/skills/design-taste/SKILL.md
+
+.agents/skills/ui-ux-pro-max/SKILL.md
+
+.agents/skills/impeccable-design-critique/SKILL.md
+
+.agents/skills/emil-motion-engineering/SKILL.md
+
+.agents/skills/react-best-practices/SKILL.md
+
+.agents/skills/web-design-guidelines/SKILL.md
+
+.agents/skills/motionsites-design-reference/SKILL.md
+
+.agents/skills/reactbits-component-engine/SKILL.md
+
+.agents/skills/frontend-design-orchestrator/SKILL.md
+
+Each SKILL.md should contain valid YAML frontmatter:
+
+---
+name: skill-name
+description: Clear description of when the discipline should be applied.
+---
+
+Create meaningful, concise instructions in each file based on PART 3.
+
+Do not create empty placeholder files.
+
+IMPORTANT:
+
+These files are project-level reference documentation.
+
+Do not assume Google AI Studio Build Mode automatically discovers them as native skills.
+
+The complete skill instructions already exist in this master prompt. Apply them throughout the current task regardless of native discovery.
+
+If the active agent environment supports automatic skill discovery, investigate and use the supported approach. Otherwise, refer to the project documentation manually whenever the corresponding discipline is needed.
+
+Do not modify or damage unrelated existing files.
+
+---
+
+# PART 5 — STRICT ANTI-AI DESIGN QUALITY STANDARD
+
+This is a critical requirement.
+
+ROAMWISE must not look like a generic AI-generated website.
+
+Avoid defaulting to:
+
+- Purple-blue gradients.
+- Generic glassmorphism.
+- Identical card grids across all pages.
+- Excessively rounded rectangles.
+- Generic centred hero sections.
+- Random floating shapes.
+- Unnecessary glow effects.
+- Excessive shadows.
+- Repetitive pill buttons.
+- Generic AI illustrations.
+- Random decorative animations.
+- Identical section structures.
+- Overloaded dashboards.
+
+These patterns may be used when there is a clear design reason, but never automatically.
+
+Every page must have:
+
+- Intentional art direction.
+- Strong visual hierarchy.
+- Appropriate photography.
+- Distinctive composition.
+- Professional typography.
+- Purposeful interactions.
+- Consistent design language.
+- Responsive layouts.
+- Carefully selected colours.
+
+## ROAMWISE visual direction
+
+Create a premium travel editorial aesthetic.
+
+Preferred palette:
+
+Warm ivory: #F7F6F2
+
+Deep forest green: #183B35
+
+Muted sage: #D8E4DC
+
+Terracotta: #D77B55
+
+Charcoal: #222A27
+
+Muted grey: #858C86
+
+White surface: #FFFFFF
+
+Typography:
+
+Use an editorial serif for selected large headlines and a clean contemporary sans-serif for interface content.
+
+Suggested combinations:
+
+- DM Sans.
+- Manrope.
+- Plus Jakarta Sans.
+- A refined editorial serif such as DM Serif Display.
+
+Select one coherent combination rather than using every font.
+
+## Photography
+
+Photography is essential to a travel platform.
+
+Use destination-specific photographs.
+
+Avoid irrelevant, repeated or generic stock images.
+
+Use appropriate image ratios and cropping.
+
+Use responsive image loading and optimisation.
+
+If an image asset is missing, identify it or use an appropriate permitted placeholder.
+
+Never pretend a demonstration image represents a verified user experience.
+
+---
+
+# PART 6 — PRODUCT ARCHITECTURE AND MODULES
+
+Build these connected modules.
+
+## MODULE 01: DESTINATION INTELLIGENCE
+
+Provide:
+
+- Destination history.
+- Culture and local traditions.
+- Best time to visit.
+- Historical peak seasons.
+- Historical off-seasons.
+- Weather information.
+- Local transport.
+- Estimated daily spending.
+- Attraction entry fees.
+- Opening hours.
+- Local etiquette.
+- Hidden gems.
+
+Keep these concepts separate:
+
+Historical seasonal pattern.
+
+Current weather.
+
+Current crowd information.
+
+Current accessibility and closure information.
+
+Never represent historical seasonality as a live condition.
+
+## MODULE 02: SMART PLACES EXPLORER
+
+Provide:
+
+- Famous attractions.
+- Hidden gems.
+- Adventure activities.
+- Historical places.
+- Family-friendly locations.
+- Couples' experiences.
+- Nature destinations.
+- Spiritual destinations.
+- Photography locations.
+- Relaxation experiences.
+
+Each listing must provide available information about its:
+
+Name, description, location, category, photography, visiting duration, fees, hours and navigation.
+
+## MODULE 03: TRAVEL REALITY CHECK
+
+Two sections.
+
+A. Short videos:
+
+- Destination walkthroughs.
+- Traveller experiences.
+- Food experiences.
+- Hotel walkthroughs.
+- Tourist attractions.
+- Local experiences.
+
+Use licensed video, authorised embeds or creator-submitted content.
+
+Do not scrape copyrighted videos without permission.
+
+B. Written reality reports:
+
+- Pros.
+- Cons.
+- Hidden costs.
+- Crowd information.
+- Accessibility.
+- Transport challenges.
+- Weather suitability.
+- Safety considerations.
+
+Distinguish verified visits from unverified opinions.
+
+Use source information, dates and content moderation.
+
+## MODULE 04: FOOD DISCOVERY
+
+Categories:
+
+- Famous local dishes.
+- Street food.
+- Budget restaurants.
+- Family restaurants.
+- Cafes.
+- Premium restaurants.
+- Vegetarian.
+- Vegan.
+
+Show provider-supported information such as:
+
+- Name.
+- Address.
+- Price estimate.
+- Rating.
+- Reviews.
+- Opening hours.
+- Food category.
+- Navigation.
+
+Never fabricate restaurants or visitor reviews.
+
+## MODULE 05: STAY FINDER
+
+Categories:
+
+- Hotels.
+- Hostels.
+- Dormitories.
+- Resorts.
+- Homestays.
+
+Show:
+
+- Accommodation name.
+- Images.
+- Price per night.
+- Location.
+- Amenities.
+- Ratings where available.
+- External booking options.
+
+Do not invent live booking availability.
+
+## MODULE 06: TRAVEL SAFETY AND EMERGENCY CENTRE
+
+Display:
+
+- Police stations.
+- Hospitals.
+- Emergency departments where identifiable.
+- Pharmacies.
+- Emergency contact numbers.
+- Distance and directions.
+- Last-updated information.
+
+For India, display the official emergency number 112.
+
+Allow appropriate one-tap calling actions.
+
+Make the emergency section accessible without an account.
+
+Request location permission only when needed.
+
+Allow manual location search if permission is denied.
+
+Never invent facilities, phone numbers or distances.
+
+Do not claim to dispatch emergency services.
+
+## MODULE 07: BUDGET REALITY ENGINE
+
+This is the primary product differentiator.
+
+Accept:
+
+- Total budget.
+- Per-person budget.
+- Number of travellers.
+
+Calculate:
+
+- Intercity transport.
+- Accommodation.
+- Food.
+- Attractions.
+- Local transport.
+- Emergency reserve.
+- Miscellaneous costs.
+
+A budget change must affect the full recommendation system.
+
+Implement Budget Lock.
+
+When selected options exceed the available amount, explain the difference and suggest alternatives.
+
+Allow replacement of individual itinerary sections.
+
+Never silently increase the budget.
+
+Calculate expenses with deterministic application logic, not an LLM.
+
+Show the source and status of every important price:
+
+Live provider price.
+
+Sourced price estimate.
+
+Historical estimate.
+
+User-entered amount.
+
+Demonstration value.
+
+## MODULE 08: INTELLIGENT ITINERARY
+
+Support both destination-first and budget-first discovery.
+
+Generate realistic day-wise itineraries using:
+
+- Attraction locations.
+- Actual routes when available.
+- Opening hours.
+- Visit duration.
+- Travel time.
+- User interests.
+- Food preferences.
+- Accommodation choices.
+- Budget constraints.
+
+Allow itinerary editing and saving.
+
+## MODULE 09: DYNAMIC PLAN B
+
+When an attraction is unavailable or a plan changes:
+
+- Discover alternatives.
+- Compare distance.
+- Consider availability information.
+- Compare cost.
+- Recalculate the itinerary.
+- Obtain user approval before applying changes.
+
+Do not present hypothetical closures as actual closures.
+
+## MODULE 10: GROUP TRAVEL FOUNDATION
+
+Design the data model to support:
+
+- Multiple travellers.
+- Group membership.
+- Shared itineraries.
+- Voting.
+- Expense splitting.
+
+For the initial MVP, implement trip saving and individual trip management first. Group collaboration may follow if time permits.
+
+---
+
+# PART 7 — CORE USER EXPERIENCES
+
+## EXPERIENCE A: DESTINATION-FIRST
+
+1. User enters a destination.
+2. User enters starting location.
+3. User sets budget.
+4. User enters dates and travellers.
+5. User selects interests and preferences.
+6. System retrieves destination and place data.
+7. Budget engine validates feasibility.
+8. Itinerary engine creates a day-wise plan.
+9. AI generates contextual explanations.
+10. User reviews, edits and saves the trip.
+
+## EXPERIENCE B: BUDGET-FIRST
+
+1. User enters starting location.
+2. User enters budget.
+3. User selects dates and duration.
+4. User chooses interests.
+5. User sets travel style.
+6. System discovers suitable destinations.
+7. Destination options are ranked by affordability and preferences.
+8. User compares recommendations.
+9. User chooses a destination.
+10. The same itinerary engine generates the trip.
+
+---
+
+# PART 8 — BUDGET AND ITINERARY ENGINEERING
+
+Build the planning process as a combination of deterministic business logic and AI-assisted recommendations.
+
+Recommended workflow:
+
+USER INPUT
+→ VALIDATION
+→ DESTINATION CANDIDATES
+→ LIVE AND CURATED DATA RETRIEVAL
+→ PREFERENCE FILTERING
+→ COST ESTIMATION
+→ BUDGET FEASIBILITY
+→ ROUTE OPTIMISATION
+→ ITINERARY GENERATION
+→ AI EXPLANATIONS
+→ FINAL VALIDATION
+
+The AI may generate:
+
+- Destination explanations.
+- Personalised descriptions.
+- Pros and cons summaries.
+- Travel suggestions.
+- Natural language recommendations.
+
+The application code must handle:
+
+- Budget calculations.
+- Currency conversion using sourced rates.
+- Cost validation.
+- Distance calculations.
+- Route feasibility.
+- Scheduling constraints.
+- Opening hours.
+- Data freshness.
+
+Every generated itinerary must be checked against the available data before saving.
+
+---
+
+# PART 9 — TECHNICAL ARCHITECTURE FOR GOOGLE AI STUDIO
+
+Use the actual application framework and capabilities supported by Google AI Studio Build Mode.
+
+Preferred architecture:
+
+Frontend:
+React + TypeScript.
+
+Server:
+Google AI Studio-supported Node.js runtime and server-side API routes.
+
+Database and authentication:
+Prefer the supported Firebase integration when available.
+
+Use Firebase Authentication and Cloud Firestore where enabled and suitable.
+
+If the current project already has an established alternative database, preserve and assess it before making changes.
+
+Use Google Maps and Places integrations through available supported APIs.
+
+Use the Gemini API securely from the server side.
+
+Do not force Next.js if the current AI Studio scaffold uses another supported React structure.
+
+## DATA SERVICES
+
+Create modular services:
+
+- DestinationService.
+- PlacesService.
+- FoodService.
+- AccommodationService.
+- WeatherService.
+- SeasonalityService.
+- BudgetEngine.
+- ItineraryEngine.
+- RouteService.
+- SafetyService.
+- ReviewService.
+- MediaService.
+
+Do not combine all business logic into one file.
+
+## DATABASE ENTITIES
+
+Create suitable data structures for:
+
+- Users.
+- User preferences.
+- Destinations.
+- Places.
+- Restaurants.
+- Accommodation.
+- Trips.
+- Trip days.
+- Itinerary items.
+- Budget items.
+- Expense records.
+- Reviews.
+- Media.
+- Verification records.
+- Emergency facilities.
+- Data sources.
+- Price observations.
+- Saved trips.
+
+Include timestamps, provider identifiers, source information and verification status.
+
+Use access controls appropriate for private user trips.
+
+---
+
+# PART 10 — EXTERNAL DATA AND INTEGRATIONS
+
+Investigate these integrations when relevant.
+
+Google Maps Platform:
+https://developers.google.com/maps
+
+Google Places API:
+https://developers.google.com/maps/documentation/places/web-service
+
+Google Routes API:
+https://developers.google.com/maps/documentation/routes
+
+Google Firebase:
+https://firebase.google.com/docs
+
+ReactBits:
+https://reactbits.dev/
+
+MotionSites:
+https://motionsites.ai/
+
+Chrome DevTools for Agents:
+https://developer.chrome.com/docs/devtools/agents
+
+Use authoritative provider documentation.
+
+Do not assume access to APIs without credentials.
+
+Use only necessary API fields and monitor usage.
+
+Never expose private API keys in frontend code.
+
+When credentials are unavailable:
+
+- Build the integration abstraction.
+- Build the interface.
+- Use clearly labelled demonstration data.
+- Display integration availability.
+- Continue implementing the rest of the application.
+
+Do not claim an API is connected when it is not.
+
+---
+
+# PART 11 — MODERN FRONTEND ENGINEERING
+
+Apply current Vercel React Best Practices and Web Design Guidelines.
+
+Focus on:
+
+- Efficient component architecture.
+- Reusable design systems.
+- Responsive layouts.
+- Minimal unnecessary JavaScript.
+- Correct loading states.
+- Efficient data fetching.
+- Semantic HTML.
+- Accessibility.
+- Appropriate image optimisation.
+- Reliable navigation.
+- Type safety.
+- Error handling.
+
+Use only dependencies that add meaningful value.
+
+Avoid unnecessary UI libraries.
+
+Use ReactBits selectively.
+
+Use animations selectively.
+
+Use browser-compatible standards.
+
+---
+
+# PART 12 — BROWSER TESTING AND VISUAL VERIFICATION
+
+Use the Google AI Studio preview and all available inspection and testing capabilities.
+
+Reference:
+https://developer.chrome.com/docs/devtools/agents
+
+Where actual browser inspection is supported, verify:
+
+- Desktop layout.
+- Tablet layout.
+- Mobile layout.
+- Console errors.
+- Network failures.
+- Missing resources.
+- Navigation.
+- Forms.
+- Loading states.
+- Interactive controls.
+- Accessibility.
+- Performance.
+
+Do not claim to use Chrome DevTools MCP or an extension unless it is genuinely connected.
+
+## REQUIRED VISUAL REVIEW
+
+For every major page:
+
+1. Inspect the rendered output.
+2. Compare it against the design standard.
+3. Identify weak elements.
+4. Improve spacing and typography.
+5. Improve image composition.
+6. Check responsive behaviour.
+7. Remove unnecessary decoration.
+8. Verify interactions.
+
+Take screenshots where available.
+
+Do not declare the website complete just because the code compiles.
+
+---
+
+# PART 13 — VISUAL QUALITY SCORECARD
+
+Create a FRONTEND_REVIEW_CHECKLIST.md with the following categories:
+
+| Category | Weight |
+|---|---:|
+| Visual identity and art direction | 15% |
+| Typography | 10% |
+| Layout and spacing | 10% |
+| Photography and media quality | 10% |
+| Navigation and usability | 10% |
+| Interaction quality | 10% |
+| Motion design | 5% |
+| Mobile responsiveness | 10% |
+| Accessibility | 10% |
+| Performance and implementation quality | 10% |
+
+Score each category from 1 to 10.
+
+Calculate the weighted total.
+
+The final score must reflect actual implementation and verification.
+
+Do not give a 10/10 score to an unfinished or untested feature.
+
+Identify the weakest areas and improve them.
+
+---
+
+# PART 14 — DEVELOPMENT SEQUENCE
+
+Do not generate the entire application as one unstructured block.
+
+Develop in coordinated phases.
+
+PHASE 1 — PROJECT INSPECTION AND FOUNDATION
+
+- Inspect the existing project.
+- Identify framework and dependencies.
+- Establish design tokens.
+- Establish component architecture.
+- Create project documentation.
+- Create application navigation.
+- Build homepage.
+
+PHASE 2 — TRAVEL DISCOVERY
+
+- Destination search.
+- Destination-first flow.
+- Budget-first flow.
+- Destination details.
+- Attractions.
+- Food discovery.
+- Stay finder.
+
+PHASE 3 — CORE INTELLIGENCE
+
+- Budget Reality Engine.
+- Budget validation.
+- Itinerary generation.
+- Recommendation ranking.
+- Seasonal intelligence.
+- Destination Reality Check.
+
+PHASE 4 — MAPS AND SAFETY
+
+- Interactive map.
+- Places integration.
+- Route integration.
+- Emergency dashboard.
+- Nearby facility discovery.
+
+PHASE 5 — DATA AND PERSISTENCE
+
+- Database setup.
+- User accounts.
+- Saving trips.
+- Editing trips.
+- Reviews and media structures.
+- Data source and freshness tracking.
+
+PHASE 6 — QUALITY AND POLISH
+
+- Apply all nine specialist disciplines.
+- Review every major page.
+- Improve weak design areas.
+- Test core user journeys.
+- Fix errors.
+- Optimise mobile performance.
+
+Do not stop after creating a landing page.
+
+Build the actual connected application.
+
+---
+
+# PART 15 — MVP PRIORITIES
+
+The hackathon MVP must demonstrate:
+
+1. Destination-first trip creation.
+2. Budget-first destination discovery.
+3. Destination information.
+4. Attractions.
+5. Pros and cons.
+6. Short-video experience gallery.
+7. Food discovery.
+8. Accommodation discovery.
+9. Budget calculation.
+10. Day-wise itinerary.
+11. Interactive map.
+12. Emergency Centre.
+13. Saving and editing trips.
+
+Advanced booking, complex group collaboration and automatic social video ingestion can be developed later.
+
+Use a small curated dataset of Indian destinations for the initial demonstration.
+
+Make it easy to expand coverage without changing the entire architecture.
+
+---
+
+# PART 16 — FUNCTIONAL ACCEPTANCE TESTS
+
+Before completion, verify:
+
+TEST 01:
+A user can enter a destination and generate a personalised trip.
+
+TEST 02:
+A user can enter a budget without knowing the destination and receive suitable recommendations.
+
+TEST 03:
+Changing an accommodation option updates the budget.
+
+TEST 04:
+An over-budget recommendation is correctly detected.
+
+TEST 05:
+The itinerary has geographically and temporally sensible activities.
+
+TEST 06:
+Destination pros and cons display available source information.
+
+TEST 07:
+Food and accommodation discovery show genuine provider results where connected.
+
+TEST 08:
+The map shows appropriate locations.
+
+TEST 09:
+The Emergency Centre provides the correct emergency number and supports nearby facility discovery.
+
+TEST 10:
+A user can save and retrieve trips.
+
+TEST 11:
+Mobile navigation and forms work.
+
+TEST 12:
+Missing credentials and unavailable APIs do not crash the application.
+
+---
+
+# PART 17 — STRICT DEVELOPMENT RULES
+
+1. Never replace working code unnecessarily.
+2. Inspect files before editing.
+3. Keep the codebase modular.
+4. Never hardcode secrets.
+5. Never invent live data.
+6. Never invent emergency information.
+7. Never fabricate reviews.
+8. Never misrepresent estimated prices as live prices.
+9. Never leave non-functional buttons.
+10. Never declare untested features complete.
+11. Never sacrifice usability for visual effects.
+12. Never sacrifice design quality for development speed.
+13. Never create repetitive generic layouts.
+14. Never use every animation or component merely because it is available.
+15. Never claim an external skill or MCP integration is installed without verification.
+
+If a requirement cannot be completed, state the exact technical limitation and provide the best functional fallback.
+
+Take reasonable development decisions independently.
+
+Do not repeatedly interrupt development to ask minor design questions.
+
+---
+
+# PART 18 — FINAL DELIVERABLE
+
+Deliver:
+
+1. A complete responsive ROAMWISE web application.
+2. A professional and consistent visual identity.
+3. A functional frontend and server architecture.
+4. A working budget and itinerary engine.
+5. Both destination discovery experiences.
+6. The Travel Reality Check module.
+7. Food and accommodation discovery.
+8. An interactive map.
+9. The Emergency Centre.
+10. Database and persistence where supported.
+11. Project-level design intelligence documentation.
+12. The nine specialist skill reference files.
+13. A completed design quality checklist.
+14. Browser verification results.
+15. An honest integration and functionality report.
+
+The finished application should feel like a professional travel-tech company developed it.
+
+It should be credible enough to present at a major university hackathon.
+
+---
+
+# FINAL INSTRUCTION TO THE AI DEVELOPMENT AGENT
+
+Before writing application code, understand the complete product and apply the Frontend Design Orchestrator.
+
+During implementation, select the appropriate specialist discipline for every task.
+
+Use Design Taste and UI/UX Pro Max before building.
+
+Use ReactBits only where appropriate.
+
+Use Emil's motion methodology when implementing interactions.
+
+Use Vercel's React and web design methodologies throughout development.
+
+Use Impeccable to critique the rendered result.
+
+Use MotionSites when accessible for visual research.
+
+Use Chrome DevTools or available preview-testing capabilities to verify the actual application.
+
+The nine specialist disciplines are not optional suggestions. They are mandatory standards governing the development process.
+
+The final result must be distinctive, functional, responsive, accessible, maintainable and visually polished.
+
+Build ROAMWISE as a real product.
+
+Do not merely describe what you would build.
+
+START WITH PROJECT INSPECTION, ESTABLISH THE DESIGN SYSTEM AND THEN IMPLEMENT THE APPLICATION.

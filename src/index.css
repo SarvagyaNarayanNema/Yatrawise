@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F7F6F2;
+  --color-ivory-deep: #EFECE5;
+  --color-forest: #183B35;
+  --color-forest-deep: #112B26;
+  --color-sage: #D8E4DC;
+  --color-sage-soft: #EEF3EF;
+  --color-terracotta: #D77B55;
+  --color-terracotta-dark: #A84F2D;
+  --color-charcoal: #222A27;
+  --color-muted: #5A635E;
+  --color-muted-light: #858C86;
+  --color-surface: #FFFFFF;
+  --color-hairline: #E2DFD6;
+
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth Emil Kowalski settling curve for interactive affordances */
+.ease-settle {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ywViewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-view-enter {
+  animation: ywViewEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Editorial drop cap for long-form destination introductions */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.1rem;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.55rem;
+  padding-top: 0.25rem;
+  color: var(--color-forest);
+}
+
+/* Clean custom subtle scrollbar for horizontal filter rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 3D Miniature Thermal Receipt Printer & Paper Feed Styling */
+.yw-printer-scene {
+  perspective: 1150px;
+}
+
+.yw-printer-deck {
+  transform: rotateX(11deg);
+  transform-origin: center bottom;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -3px 8px rgba(8, 22, 19, 0.45);
+}
+
+.yw-printer-logo-deboss {
+  background: linear-gradient(180deg, #0b1e1a 0%, #15362f 100%);
+  border: 1px solid rgba(6, 18, 15, 0.9);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18),
+    0 -1px 0 rgba(4, 12, 10, 0.55);
+}
+
+.yw-printer-logo-deboss-overlay {
+  box-shadow:
+    inset 0 2px 5px rgba(3, 11, 9, 0.82),
+    inset 0 1px 2px rgba(3, 11, 9, 0.72),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+}
+
+.yw-printer-engraved-text {
+  text-shadow:
+    0 -1px 0 rgba(4, 12, 10, 0.78),
+    0 1px 0 rgba(255, 255, 255, 0.13);
+}
+
+.yw-printer-front-face {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 18px 34px -14px rgba(17, 43, 38, 0.42),
+    0 6px 14px -4px rgba(17, 43, 38, 0.22);
+}
+
+.yw-printer-slot-mouth {
+  box-shadow:
+    inset 0 5px 10px rgba(4, 12, 10, 0.92),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+@keyframes ywPrinterHum {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(0.75px);
+  }
+}
+
+.yw-printer-humming {
+  animation: ywPrinterHum 120ms ease-in-out infinite;
+}
+
+@keyframes ywReceiptLineIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.yw-receipt-line-in {
+  animation: ywReceiptLineIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ywReceiptTotalIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.yw-receipt-total-in {
+  animation: ywReceiptTotalIn 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.yw-thermal-paper {
+  background-color: #FCFBF7;
+  background-image:
+    linear-gradient(180deg, rgba(24, 59, 53, 0.08) 0%, rgba(24, 59, 53, 0) 20px),
+    radial-gradient(rgba(34, 42, 39, 0.035) 0.5px, transparent 0.5px);
+  background-size: 100% 100%, 8px 8px;
+  box-shadow:
+    0 20px 38px -18px rgba(24, 59, 53, 0.25),
+    0 4px 12px -4px rgba(24, 59, 53, 0.1);
+}
+
+.yw-thermal-paper-detached {
+  box-shadow:
+    0 32px 64px -20px rgba(17, 43, 38, 0.28),
+    0 14px 28px -12px rgba(17, 43, 38, 0.16),
+    -8px 16px 28px -16px rgba(17, 43, 38, 0.14);
+}
+
+.yw-receipt-serrated {
+  height: 11px;
+  background-image:
+    linear-gradient(135deg, #FCFBF7 50%, transparent 50%),
+    linear-gradient(225deg, #FCFBF7 50%, transparent 50%);
+  background-position: 0 0, 0 0;
+  background-size: 14px 11px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 2px 1.5px rgba(24, 59, 53, 0.09));
+}
+
+.yw-receipt-serrated-top {
+  height: 10px;
+  background-image:
+    linear-gradient(315deg, #FCFBF7 50%, transparent 50%),
+    linear-gradient(45deg, #FCFBF7 50%, transparent 50%);
+  background-position: 0 0, 0 0;
+  background-size: 14px 10px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 -1.5px 1px rgba(24, 59, 53, 0.08));
+}
+
+@keyframes ywTearCutterSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.yw-tear-cutter-sweep {
+  animation: ywTearCutterSweep 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.yw-receipt-3d-shell {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+@media (min-width: 1024px) {
+  .yw-receipt-floating-settled {
+    transform: translate3d(0px, 0px, 14px) rotateY(-1.8deg) rotateX(0.6deg) rotateZ(0.25deg);
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms ease;
+  }
+
+  .yw-receipt-floating-settled:hover,
+  .yw-receipt-floating-settled:focus-within,
+  .yw-receipt-floating-settled[data-receipt-editing="true"] {
+    transform: translate3d(0px, 0px, 18px) rotateY(0deg) rotateX(0deg) rotateZ(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .yw-printer-humming,
+  .yw-receipt-floating-settled,
+  .yw-tear-cutter-sweep {
+    animation: none !important;
+    transform: none !important;
+  }
+}

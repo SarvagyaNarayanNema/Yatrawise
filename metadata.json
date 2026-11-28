@@ -1,0 +1,6 @@
+{
+  "name": "Yatra Wise",
+  "description": "Yatra Wise — Travel smarter. Spend wiser. Experience more. Your journey, intelligently planned.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

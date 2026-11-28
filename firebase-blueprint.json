@@ -1,0 +1,271 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account and travel preferences for Yatra Wise.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "homeCity": { "type": "string", "maxLength": 80 },
+        "defaultCurrency": { "type": "string", "enum": ["INR", "USD", "EUR"] },
+        "preferredStyle": { "type": "string", "enum": ["backpacker", "comfort", "editorial"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "SavedTrip": {
+      "title": "SavedTrip",
+      "description": "User-saved travel itinerary with deterministic budget summary and group travel foundation.",
+      "type": "object",
+      "properties": {
+        "tripId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "destinationId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "destinationName": { "type": "string", "maxLength": 100 },
+        "originCity": { "type": "string", "maxLength": 80 },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "days": { "type": "integer" },
+        "travellers": { "type": "integer" },
+        "budgetTotal": { "type": "number" },
+        "estimatedTotal": { "type": "number" },
+        "budgetStatus": { "type": "string", "enum": ["within_budget", "tight", "over_budget"] },
+        "accommodationId": { "type": "string", "maxLength": 64 },
+        "transportMode": { "type": "string", "enum": ["train", "flight", "bus", "car"] },
+        "travelStyle": { "type": "string", "enum": ["backpacker", "comfort", "editorial"] },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "itinerarySnapshot": { "type": "object" },
+        "groupMemberNames": { "type": "array" },
+        "status": { "type": "string", "enum": ["draft", "planned", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tripId",
+        "ownerId",
+        "title",
+        "destinationId",
+        "destinationName",
+        "originCity",
+        "days",
+        "travellers",
+        "budgetTotal",
+        "estimatedTotal",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExpenseRecord": {
+      "title": "ExpenseRecord",
+      "description": "Individual logged trip expense supporting group expense splitting.",
+      "type": "object",
+      "properties": {
+        "expenseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tripId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["transport", "accommodation", "food", "attractions", "local_transport", "emergency", "misc"] },
+        "label": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "amount": { "type": "number" },
+        "paidBy": { "type": "string", "maxLength": 80 },
+        "priceSource": { "type": "string", "enum": ["user_entered", "sourced_estimate", "live_provider", "historical_estimate", "demonstration"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["expenseId", "tripId", "ownerId", "category", "label", "amount", "paidBy", "priceSource", "createdAt"]
+    },
+    "RealityReport": {
+      "title": "RealityReport",
+      "description": "Traveller reality report with pros, cons, hidden costs, and moderation metadata.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "destinationId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visitMonth": { "type": "string", "maxLength": 30 },
+        "pros": { "type": "string", "maxLength": 500 },
+        "cons": { "type": "string", "maxLength": 500 },
+        "hiddenCosts": { "type": "string", "maxLength": 300 },
+        "verificationStatus": { "type": "string", "enum": ["unverified_opinion", "verified_visit"] },
+        "moderationStatus": { "type": "string", "enum": ["approved", "pending"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "reportId",
+        "authorId",
+        "authorName",
+        "destinationId",
+        "visitMonth",
+        "pros",
+        "cons",
+        "verificationStatus",
+        "moderationStatus",
+        "createdAt"
+      ]
+    },
+    "YouTubeVideoCandidate": {
+      "title": "YouTubeVideoCandidate",
+      "description": "Discovered YouTube Data API v3 candidate video awaiting or completing Gemini video analysis.",
+      "type": "object",
+      "properties": {
+        "candidateId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "destinationId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "youtubeVideoId": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "channelTitle": { "type": "string", "maxLength": 120 },
+        "youtubePublicationDate": { "type": "string", "maxLength": 64 },
+        "candidateStatus": {
+          "type": "string",
+          "enum": ["discovered", "queued_for_analysis", "analyzing", "analyzed", "rejected_irrelevant", "failed"]
+        },
+        "relevanceScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "candidateId",
+        "destinationId",
+        "youtubeVideoId",
+        "title",
+        "channelTitle",
+        "youtubePublicationDate",
+        "candidateStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoAnalysisResult": {
+      "title": "VideoAnalysisResult",
+      "description": "Structured Gemini video understanding output for an analyzed YouTube destination video.",
+      "type": "object",
+      "properties": {
+        "analysisId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "destinationId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "youtubeVideoId": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "modelUsed": { "type": "string", "maxLength": 64 },
+        "analysisStatus": { "type": "string", "enum": ["completed", "failed", "policy_restricted"] },
+        "overallClassification": {
+          "type": "string",
+          "enum": ["destination_pros", "destination_cons", "current_travel_updates", "neutral_experiences", "mixed_experiences"]
+        },
+        "youtubePublicationDate": { "type": "string", "maxLength": 64 },
+        "creatorReportedVisitDate": { "type": "string", "maxLength": 64 },
+        "aiSummary": { "type": "string", "maxLength": 800 },
+        "claims": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "analysisId",
+        "destinationId",
+        "youtubeVideoId",
+        "modelUsed",
+        "analysisStatus",
+        "overallClassification",
+        "youtubePublicationDate",
+        "createdAt"
+      ]
+    },
+    "DestinationInsight": {
+      "title": "DestinationInsight",
+      "description": "Published destination travel experience derived from YouTube discovery and Gemini video understanding.",
+      "type": "object",
+      "properties": {
+        "insightId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "destinationId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "youtubeVideoId": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "channelTitle": { "type": "string", "maxLength": 120 },
+        "thumbnailUrl": { "type": "string", "maxLength": 300 },
+        "youtubeUrl": { "type": "string", "maxLength": 120 },
+        "youtubePublicationDate": { "type": "string", "maxLength": 64 },
+        "creatorReportedVisitDate": { "type": "string", "maxLength": 64 },
+        "aiSummary": { "type": "string", "maxLength": 800 },
+        "overallClassification": {
+          "type": "string",
+          "enum": ["destination_pros", "destination_cons", "current_travel_updates", "neutral_experiences", "mixed_experiences"]
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["officially_confirmed", "multiple_source_supported", "traveller_reported", "unverified", "conflicting_information"]
+        },
+        "publishStatus": {
+          "type": "string",
+          "enum": ["published", "embed_only_policy_guarded", "held_unverified_safety"]
+        },
+        "primaryTimestampLabel": { "type": "string", "maxLength": 16 },
+        "claims": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "insightId",
+        "destinationId",
+        "youtubeVideoId",
+        "title",
+        "channelTitle",
+        "youtubePublicationDate",
+        "overallClassification",
+        "verificationStatus",
+        "publishStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoDiscoveryJob": {
+      "title": "VideoDiscoveryJob",
+      "description": "Audit log of scheduled or manual YouTube discovery and Gemini analysis refresh cycles.",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "triggerType": { "type": "string", "enum": ["scheduled", "manual", "single_video"] },
+        "status": {
+          "type": "string",
+          "enum": ["running", "completed", "partial", "skipped_quota", "skipped_missing_credentials", "failed"]
+        },
+        "videosDiscovered": { "type": "integer" },
+        "videosAnalyzed": { "type": "integer" },
+        "insightsPublished": { "type": "integer" },
+        "youtubeQuotaUnitsUsed": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobId", "triggerType", "status", "videosDiscovered", "videosAnalyzed", "insightsPublished", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile and travel preferences."
+    },
+    "/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/SavedTrip" },
+      "description": "Private user trips with itinerary snapshot and budget verification."
+    },
+    "/trips/{tripId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseRecord" },
+      "description": "Subcollection of expense items belonging to a trip."
+    },
+    "/realityReports/{reportId}": {
+      "schema": { "$ref": "#/entities/RealityReport" },
+      "description": "Community reality check reports scoped by destination and moderation status."
+    },
+    "/youtube_video_candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/YouTubeVideoCandidate" },
+      "description": "Discovered YouTube video candidates managed by verified administrators."
+    },
+    "/video_analysis_results/{analysisId}": {
+      "schema": { "$ref": "#/entities/VideoAnalysisResult" },
+      "description": "Gemini video understanding extraction results managed by verified administrators."
+    },
+    "/destination_insights/{insightId}": {
+      "schema": { "$ref": "#/entities/DestinationInsight" },
+      "description": "Published destination travel insights readable by travellers and managed by verified administrators."
+    },
+    "/video_discovery_jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/VideoDiscoveryJob" },
+      "description": "Quota-aware discovery and analysis job execution logs managed by verified administrators."
+    }
+  }
+}

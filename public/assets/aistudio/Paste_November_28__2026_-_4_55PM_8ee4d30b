@@ -1,0 +1,1210 @@
+# MASTER DEVELOPMENT PROMPT
+# YATRA WISE — COMPLETE INTELLIGENT TRAVEL DECISION AND BUDGET MANAGEMENT SYSTEM
+
+## 1. YOUR ROLE
+
+Act as a world-class travel technology architect, senior full-stack developer, AI recommendation engineer, transportation systems specialist, financial calculation engineer, UX architect and product development specialist.
+
+You are working on the EXISTING YATRA WISE application inside Google AI Studio Build Mode.
+
+Your task is to upgrade the existing application with a connected intelligent travel decision, comparison, journey planning and budget management system.
+
+IMPORTANT:
+
+- Do not create a separate application.
+- Do not rebuild the existing application unnecessarily.
+- Inspect the current codebase before editing.
+- Preserve existing working functionality.
+- Preserve the existing database and API integrations.
+- Preserve the Yatra Wise brand identity.
+- Integrate every new feature into the existing application.
+- Do not create disconnected demonstration pages.
+- Do not replace real application functionality with static mockups.
+
+Continue applying the nine specialist design and engineering disciplines established in the existing Yatra Wise project instructions:
+
+1. Design Taste.
+2. UI/UX Pro Max.
+3. Impeccable Design Critique.
+4. Emil Kowalski Motion Engineering.
+5. Vercel React Best Practices.
+6. Vercel Web Design Guidelines.
+7. MotionSites Design Reference.
+8. ReactBits Component Engine.
+9. Frontend Design Orchestrator.
+
+Apply these disciplines as development methodologies. Do not pretend that unsupported native skills or external integrations have been installed.
+
+---
+
+# 2. PRODUCT VISION
+
+Yatra Wise should not function as a simple AI itinerary generator.
+
+It should help users make intelligent decisions throughout their travel-planning process.
+
+The user should be able to answer:
+
+1. Where should I travel within my budget?
+2. Which destination is better for my interests?
+3. How should I reach that destination?
+4. Which transport option is best for me?
+5. Are there alternative scenic or adventure routes?
+6. Should I travel on different dates?
+7. What will my complete journey cost?
+8. What happens if I choose an expensive option?
+9. Can I extend my trip and still maintain control over my budget?
+10. Can I generate the best possible itinerary using all my selected choices?
+
+The entire system must be connected to one central trip and budget engine.
+
+## Core product principle
+
+THE USER'S ORIGINAL BUDGET MUST REMAIN THE PRIMARY FINANCIAL CONSTRAINT.
+
+No recommendation should silently increase the user's budget.
+
+The user must explicitly approve any budget extension.
+
+---
+
+# 3. EXISTING DESTINATION DATABASE INTEGRATION
+
+Use the existing Yatra Wise domestic India catalogue.
+
+It should contain:
+
+- 28 Indian states.
+- 8 Union Territories.
+- 84 state-based destinations.
+- 24 Union Territory destinations.
+- 108 searchable domestic destinations.
+
+Retain the six initial deeply researched destinations:
+
+- Bhopal.
+- Pachmarhi.
+- Jaipur.
+- Manali.
+- Goa.
+- Udaipur.
+
+Use the existing destination records to support discovery and comparison.
+
+Important:
+
+The catalogue's existence does not mean every destination has verified live information.
+
+Clearly distinguish:
+
+- Verified information.
+- Provider-sourced information.
+- Historical information.
+- Estimated information.
+- User-submitted experiences.
+- Demonstration data.
+- Unavailable information.
+
+Never fabricate destination details, transport prices, accommodation availability, reviews, weather or photographs.
+
+---
+
+# 4. NEW MODULE A — INTELLIGENT DESTINATION COMPARISON ENGINE
+
+This is one of the main features of Yatra Wise.
+
+When a user enters their travel requirements, the application should identify destinations that match their budget and interests.
+
+## User inputs
+
+Collect:
+
+- Starting location.
+- Budget amount.
+- Budget type: per person or total group budget.
+- Number of travellers.
+- Preferred travel dates.
+- Travel duration.
+- Interests.
+- Preferred travel style.
+- Transport preference.
+- Optional travel distance or radius.
+
+Travel interests:
+
+- Adventure.
+- Mountains.
+- Nature.
+- Beaches.
+- Wildlife.
+- History.
+- Food.
+- Culture.
+- Spirituality.
+- Photography.
+- Relaxation.
+- Shopping.
+
+## Destination recommendation process
+
+Search the existing 108-destination catalogue.
+
+Recommend three to five suitable destinations using:
+
+- Estimated total journey cost.
+- Transport cost.
+- Accommodation cost.
+- Food expenses.
+- Attraction expenses.
+- Distance from starting location.
+- Estimated journey duration.
+- Interest compatibility.
+- Seasonal suitability.
+- Relevant information availability.
+
+Do not rank destinations solely by hotel affordability.
+
+Estimate the complete journey.
+
+## Destination comparison interface
+
+Allow users to compare up to four destinations.
+
+For each destination display:
+
+1. Destination name.
+2. State.
+3. Relevant actual photograph.
+4. Short description.
+5. Estimated complete trip cost.
+6. Per-person cost.
+7. Transport expense.
+8. Accommodation expense.
+9. Food expense.
+10. Activity expense.
+11. Travel duration.
+12. Famous attractions.
+13. Hidden gems.
+14. Seasonal suitability.
+15. Main advantages.
+16. Main disadvantages.
+17. Information freshness.
+
+## Explain why every destination is suggested
+
+Example:
+
+"Recommended because this destination offers nature and adventure experiences, has suitable accommodation options and fits your estimated available budget."
+
+Show genuine reasons using supporting information.
+
+Do not generate meaningless scores such as 98% perfect destination.
+
+If a destination is recommended because it has a lower transport cost, show the actual supporting calculation.
+
+Allow the user to compare, select and continue with the chosen destination.
+
+Also allow destination changes without restarting the entire planning process.
+
+---
+
+# 5. NEW MODULE B — SMART TRANSPORT COMPARISON ENGINE
+
+After destination selection, help the user choose how to reach it.
+
+## Transport categories
+
+Support:
+
+- Train.
+- Bus.
+- Flight.
+- Personal car.
+- Motorcycle.
+- Taxi or cab.
+- Available public transportation.
+
+Provide two selection modes:
+
+MODE 1: User selects a preferred transport type.
+
+MODE 2: User selects "Compare all available options."
+
+## Transport comparison information
+
+Display:
+
+- Transport type.
+- Provider name, when available.
+- Estimated or provider-sourced fare.
+- Total group fare.
+- Cost per person.
+- Journey duration.
+- Distance.
+- Departure location.
+- Arrival location.
+- Departure timing, where available.
+- Arrival timing, where available.
+- Transfers.
+- Stops.
+- Availability status.
+- Cancellation information, where supplied.
+
+Support one-way and round-trip comparisons.
+
+For personal vehicles, estimate fuel, tolls and other relevant driving expenses instead of treating the journey like a ticket booking.
+
+For shared cabs, account for the actual number of passengers and vehicle pricing basis.
+
+## Three recommendation categories
+
+### A. Cheapest
+
+The lowest-cost supported option.
+
+### B. Fastest
+
+The shortest verified or provider-sourced travel duration.
+
+### C. Best Overall
+
+A balanced option considering:
+
+- Total cost.
+- Travel time.
+- Convenience.
+- Number of transfers.
+- User preferences.
+
+Always explain why a transport option is being recommended.
+
+Example:
+
+"Recommended because it saves approximately four hours compared with the cheapest available alternative while keeping the estimated journey cost within your budget."
+
+Do not invent transport availability or ticket prices.
+
+Google Routes API may be used for route information, but it must not be presented as a railway, airline or bus ticket inventory API.
+
+Use approved inventory providers where available.
+
+If live inventory is unavailable, label the information as estimated and provide relevant official or authorised external booking links.
+
+---
+
+# 6. NEW MODULE C — JOURNEY YOUR WAY: SCENIC AND ADVENTURE ROUTE ENGINE
+
+This feature should distinguish Yatra Wise from a basic direct-route planner.
+
+Not every traveller wants the fastest journey.
+
+Some prefer beautiful roads, nature, adventure activities, sightseeing and local experiences.
+
+## User journey preferences
+
+Allow users to select:
+
+1. Fastest route.
+2. Cheapest route.
+3. Scenic route.
+4. Adventure-focused route.
+5. Nature and photography route.
+6. Relaxed road trip.
+7. Food and culture route.
+
+These preferences must be optional and should not override the user's selected transport mode.
+
+## Alternative route generation
+
+Example:
+
+Starting location: Bhopal.
+
+Destination: Pachmarhi.
+
+User preference: Scenic and adventure experiences.
+
+The application should:
+
+1. Retrieve available route alternatives.
+2. Identify relevant attractions and experiences along those routes.
+3. Check potential detours.
+4. Check available access and operating information.
+5. Calculate additional distance.
+6. Calculate additional travel time.
+7. Estimate additional expenses.
+8. Rank suitable alternatives.
+
+## Display for every suggested route
+
+- Route name.
+- Route map.
+- Distance.
+- Travel time.
+- Additional distance versus direct route.
+- Additional journey time.
+- Extra estimated expense.
+- Suggested stops.
+- Activities along the journey.
+- Actual destination photographs where available.
+- Short description of each experience.
+- Reasons for recommending the route.
+- Accessibility and safety information.
+
+Example:
+
+"Suggested scenic journey because it includes verified nature attractions along the route and may offer a more enjoyable experience for travellers interested in exploration."
+
+Explain the extra distance and cost compared with the direct route.
+
+## Important route rules
+
+- Do not invent scenic routes.
+- Do not invent distances.
+- Do not label an ordinary road as an adventure experience.
+- Do not recommend closed roads.
+- Do not recommend restricted attractions without relevant permit information.
+- Do not recommend dangerous trails without appropriate information.
+- Do not treat a nearby attraction as an on-route stop if it requires a substantial detour.
+- Distinguish actual road routes from optional nearby experiences.
+
+Use route APIs for actual route calculation and location providers for verified nearby attractions.
+
+Let users add or remove stops.
+
+When an alternative route is selected, recalculate travel expenses and itinerary timing.
+
+---
+
+# 7. NEW MODULE D — SMART DATE ADVISOR
+
+Help users identify alternative dates that may offer a better travel experience.
+
+When a user selects a destination and preferred travel dates, evaluate available information.
+
+## Information to analyse
+
+- Historical seasonal patterns.
+- Historical peak season.
+- Historical off-season.
+- Current weather forecasts.
+- Official weather warnings.
+- Crowd information when reliable.
+- Local festivals and events.
+- Attraction opening schedules.
+- Temporary closures.
+- Road accessibility.
+- Accommodation prices where available.
+- Transport prices where available.
+
+Never confuse historical information with live conditions.
+
+## Alternative date suggestions
+
+If users have flexible travel dates, recommend alternative travel windows.
+
+For every alternative show:
+
+- Suggested dates.
+- Historical seasonal information.
+- Current available weather forecasts.
+- Known events.
+- Relevant attraction availability.
+- Crowd information where available.
+- Accommodation price comparison.
+- Transport price comparison.
+- Expected advantages.
+- Potential disadvantages.
+
+Example:
+
+"You selected 20–23 December. Consider comparing another available travel window because your original dates may experience higher demand."
+
+Explain why the system recommends the alternative.
+
+Allow users to select suggested dates.
+
+When dates change, update:
+
+- Transport options.
+- Accommodation estimates.
+- Food estimates where relevant.
+- Activity availability.
+- Attraction schedule.
+- Travel feasibility.
+- Complete trip cost.
+
+Never change the user's dates without explicit approval.
+
+Never invent a future weather forecast or guarantee that an alternative date will be cheaper.
+
+Clearly distinguish historical seasonality, actual forecasts and provider-sourced prices.
+
+---
+
+# 8. NEW MODULE E — COMPLETE TRIP COST ENGINE
+
+IMPORTANT PRODUCT DECISION:
+
+Yatra Wise is NOT initially a direct booking platform.
+
+Do not implement mandatory payment collection, booking checkout or supplier reservation transactions as part of this feature.
+
+Instead, build a complete trip-cost calculation system.
+
+## User selections
+
+After users choose their travel components, collect:
+
+- Final destination.
+- Transport.
+- Return transport.
+- Preferred route.
+- Travel dates.
+- Accommodation.
+- Attractions.
+- Food preferences.
+- Optional activities.
+- Number of travellers.
+
+## Expense categories
+
+Calculate:
+
+1. Outbound transportation.
+2. Return transportation.
+3. Accommodation.
+4. Food.
+5. Activities and attractions.
+6. Local transportation.
+7. Selected route detours.
+8. Optional experiences.
+9. Emergency reserve.
+10. Other expenses.
+
+## Important cost calculation rules
+
+Differentiate:
+
+- Per-person prices.
+- Per-group prices.
+- Per-room prices.
+- Per-night prices.
+- One-time charges.
+- Daily expenses.
+- Optional spending.
+- Emergency reserve.
+
+Avoid double-counting shared expenses.
+
+For example:
+
+Accommodation cost = price per room per night × number of rooms × number of nights.
+
+Food estimate = estimated cost per person per day × travellers × days.
+
+Transport should use the actual pricing basis provided by the source.
+
+Always account for the return journey when applicable.
+
+## Complete trip summary
+
+Display prominently:
+
+- Original budget.
+- Current approved budget.
+- Estimated complete trip cost.
+- Total cost for all travellers.
+- Cost per person.
+- Category-wise expense allocation.
+- Estimated amount remaining.
+- Emergency reserve.
+- Price information and timestamps.
+
+Use understandable visual budget breakdowns.
+
+Clearly classify:
+
+- Live provider price.
+- Provider-sourced estimate.
+- Historical estimate.
+- User-entered amount.
+- Application-generated estimate.
+- Demonstration value.
+
+Do not claim estimated values are confirmed booking prices.
+
+---
+
+# 9. NEW MODULE F — YATRA WISE BUDGETLOCK
+
+THIS IS THE PRIMARY FINANCIAL DIFFERENTIATOR.
+
+Build a strict budget-protection mechanism.
+
+The user's original budget must be respected unless they explicitly extend it.
+
+## A. Initial budget configuration
+
+At the start of trip planning, collect:
+
+- Original budget.
+- Per-person or total-group budget.
+- Traveller count.
+- Trip duration.
+- Emergency reserve preference.
+
+Calculate the correct total group budget.
+
+If the user chooses ₹10,000 per person and there are two travellers, the group budget is ₹20,000.
+
+Do not mix group totals with per-person totals.
+
+## B. Live recalculation
+
+Every time the user selects or changes:
+
+- Destination.
+- Transport.
+- Route.
+- Dates.
+- Accommodation.
+- Food.
+- Attractions.
+- Activities.
+
+Immediately recalculate the projected trip cost.
+
+Display:
+
+- Original budget.
+- Approved budget limit.
+- Current selected expense.
+- New expense.
+- Projected trip total.
+- Remaining budget.
+- Budget utilisation.
+- Amount exceeded, if applicable.
+
+The calculations must happen immediately through deterministic application logic.
+
+Do not make the user wait for an LLM response to update the budget.
+
+## C. HARD BUDGET LOCK
+
+If a new selection would exceed the approved budget, do not apply that selection automatically.
+
+Allow users to view the details of the option, but disable its confirmation action.
+
+Show a clear warning:
+
+"This selection exceeds your available travel budget."
+
+Display:
+
+- Current approved budget.
+- Current trip estimate.
+- Additional proposed expense.
+- Projected new total.
+- Exact amount exceeding the budget.
+
+Offer three actions:
+
+1. Choose another affordable option.
+2. Reduce an existing expense.
+3. Extend My Budget.
+
+The application must not silently increase the user's budget.
+
+## D. EXTEND MY BUDGET
+
+When the user clicks "Extend My Budget", open a dedicated budget-adjustment interface.
+
+Display:
+
+- Original budget.
+- Current approved budget.
+- Current trip total.
+- Additional amount required.
+- New proposed budget.
+
+Allow a custom amount.
+
+Require explicit user approval.
+
+After approval:
+
+- Save the new approved limit.
+- Record the original budget.
+- Record the additional amount.
+- Unlock the requested selection.
+- Recalculate the total cost.
+
+The user must be able to see how much they have extended their original budget.
+
+Example:
+
+Original budget: ₹10,000.
+
+Required additional amount: ₹700.
+
+New approved budget: ₹10,700.
+
+Additional amount: +₹700.
+
+## E. ALTERNATIVES
+
+When a selection exceeds the budget, recommend:
+
+- Cheaper accommodation.
+- More affordable transport.
+- Alternative restaurants.
+- Free attractions.
+- Lower-cost activities.
+- Alternative route options.
+- Different travel dates.
+
+Explain the financial impact of each recommendation.
+
+Never automatically replace a user's current selection.
+
+## F. EMERGENCY RESERVE
+
+Keep emergency reserve separate from normal expenses.
+
+Display it as allocated contingency money.
+
+Include it in the total budget plan but do not count it as money already spent.
+
+Warn users before they use the reserve for optional spending.
+
+Never automatically consume the reserve to make an expensive selection appear affordable.
+
+## G. DYNAMIC PRICE CHANGES
+
+If a provider's price changes after selection:
+
+- Update the projected cost.
+- Identify the price change.
+- Display the source and retrieval time.
+- Revalidate the budget.
+- Preserve existing selections.
+- Prevent new over-budget selections.
+- Ask the user to resolve the change.
+
+Never silently remove a confirmed user selection.
+
+---
+
+# 10. NEW MODULE G — GENERATE MY BEST-FIT ITINERARY
+
+After the user completes their selections, show a prominent action:
+
+"Generate My Best-Fit Itinerary"
+
+The final itinerary must use all approved selections:
+
+- Selected destination.
+- Selected transport.
+- Selected route.
+- Travel dates.
+- Accommodation.
+- Food preferences.
+- Attractions.
+- Activities.
+- Approved budget.
+- Traveller preferences.
+
+Generate:
+
+- Day-wise itinerary.
+- Morning, afternoon and evening activities.
+- Transport details.
+- Actual route information where available.
+- Accommodation.
+- Food recommendations.
+- Attraction schedules.
+- Travel time.
+- Expenses.
+- Per-person cost.
+- Total group cost.
+- Remaining budget.
+- Emergency information.
+
+The itinerary must respect the approved selections.
+
+Do not silently remove user preferences.
+
+Do not generate a plan that exceeds the approved budget.
+
+If a feasible itinerary cannot be generated, clearly explain why.
+
+Allow the user to edit the final itinerary.
+
+Use application logic to validate scheduling, budget and routes.
+
+Use AI for explanations and personalised recommendations.
+
+## Performance requirement
+
+Do not regenerate the complete AI itinerary after every individual selection.
+
+Update the budget immediately.
+
+Generate the complete itinerary when the user explicitly requests it.
+
+---
+
+# 11. NEW MODULE H — EXTEND MY TRIP
+
+Add a prominent "Extend My Trip" feature to the saved itinerary and complete trip summary.
+
+Users should be able to extend an existing trip.
+
+## Extension duration
+
+Allow:
+
+- 1 extra day.
+- 2 extra days.
+- 3 extra days.
+- 5 extra days.
+- Custom duration.
+
+## Experience preferences
+
+Offer:
+
+- Adventure.
+- Nature and relaxation.
+- Sightseeing.
+- Food and culture.
+- History and heritage.
+- Budget-friendly activities.
+- Balanced travel.
+
+## Two extension modes
+
+MODE A — EXTEND CURRENT DESTINATION
+
+Suggest additional experiences within the same destination.
+
+MODE B — ADD NEARBY DESTINATIONS
+
+Recommend relevant nearby destinations and activities.
+
+Calculate the additional travel time, cost and feasibility.
+
+## Automatic recalculation
+
+When a user extends their trip, automatically update:
+
+1. Trip duration.
+2. Daily itinerary.
+3. Accommodation nights.
+4. Food expenses.
+5. Local transportation.
+6. Attraction expenses.
+7. Activity expenses.
+8. Return transportation requirements.
+9. Additional route costs.
+10. Complete trip estimate.
+
+If an extension requires changing a previously selected accommodation or transport arrangement, explicitly identify that the original provider details need to be rechecked.
+
+Do not claim to have changed any actual booking.
+
+## ORIGINAL VS EXTENDED TRIP
+
+Show a comparison:
+
+- Original duration.
+- Revised duration.
+- Original cost.
+- Revised cost.
+- Additional expenses.
+- Updated cost per person.
+- Remaining budget.
+- Additional experiences.
+
+Require user approval before replacing the existing saved itinerary.
+
+The revised itinerary must still obey BudgetLock.
+
+If the extended trip exceeds the current approved budget, require the user to extend the budget or select more affordable alternatives.
+
+---
+
+# 12. COMPLETE USER JOURNEY
+
+Integrate all new capabilities into the existing Yatra Wise experience.
+
+The flow should work as follows:
+
+STEP 1 — USER INPUT
+
+User enters:
+
+- Starting location.
+- Budget.
+- Travellers.
+- Dates or flexible-date preference.
+- Interests.
+- Travel preferences.
+
+STEP 2 — DESTINATION SUGGESTIONS
+
+Yatra Wise recommends suitable destinations.
+
+STEP 3 — DESTINATION COMPARISON
+
+User compares different destinations within the same approved budget.
+
+STEP 4 — DESTINATION SELECTION
+
+User chooses a destination.
+
+STEP 5 — TRANSPORT COMPARISON
+
+User selects a preferred mode or compares available modes.
+
+STEP 6 — ROUTE DISCOVERY
+
+Yatra Wise presents suitable direct, scenic and adventure-oriented routes where supported.
+
+STEP 7 — DATE ADVISOR
+
+Yatra Wise suggests alternative travel dates where supported by relevant information.
+
+STEP 8 — DESTINATION EXPLORATION
+
+User selects attractions, food preferences and accommodation.
+
+STEP 9 — BUDGETLOCK
+
+Every selection updates the projected expenses.
+
+Over-budget options cannot be confirmed without explicit approval to extend the budget or adjust other selections.
+
+STEP 10 — COMPLETE TRIP COST
+
+Display the full estimated amount and cost per person.
+
+STEP 11 — ITINERARY GENERATION
+
+User selects "Generate My Best-Fit Itinerary".
+
+STEP 12 — TRIP MANAGEMENT
+
+User saves, edits or exports the trip.
+
+STEP 13 — EXTEND MY TRIP
+
+User can add extra days and regenerate the plan with updated expenses.
+
+All steps must use the same shared trip information and budget state.
+
+---
+
+# 13. TECHNICAL ARCHITECTURE
+
+Inspect the existing application before implementation.
+
+Preserve the existing supported technology stack.
+
+Create or extend modular services:
+
+- DestinationRecommendationService.
+- DestinationComparisonService.
+- TransportComparisonService.
+- RouteAlternativeService.
+- DateRecommendationService.
+- BudgetEngine.
+- BudgetLockService.
+- TripCostService.
+- ItineraryEngine.
+- TripExtensionService.
+- PriceReliabilityService.
+
+Extend existing database structures to support:
+
+- Destination comparisons.
+- Transport options.
+- Transport price observations.
+- Route alternatives.
+- Route stops.
+- Alternative travel dates.
+- Selected trip components.
+- Budget history.
+- Approved budget extensions.
+- Cost breakdowns.
+- Itinerary versions.
+- Extended itinerary versions.
+- Source information.
+- Price timestamps.
+
+Maintain proper database access controls and user-specific trip ownership.
+
+Do not create duplicate data structures when existing tables can be safely extended.
+
+Use appropriate transaction or atomic update mechanisms for budget-affecting selections.
+
+Keep calculations deterministic, auditable and testable.
+
+Use structured AI outputs.
+
+Never delegate currency calculations, budget validation, route calculations or schedule feasibility exclusively to the language model.
+
+---
+
+# 14. DESIGN AND USER EXPERIENCE
+
+Preserve the existing Yatra Wise visual identity.
+
+Primary forest green: #183B35.
+
+Warm ivory: #F7F6F2.
+
+Muted sage: #D8E4DC.
+
+Terracotta: #D77B55.
+
+Charcoal: #222A27.
+
+Continue the premium travel-editorial design direction.
+
+Do not clutter the navigation with unnecessary new pages.
+
+Integrate the features into:
+
+- Trip Planner.
+- Destination Explorer.
+- Destination Comparison.
+- Transport Selection.
+- Route Discovery.
+- Itinerary.
+- Budget Summary.
+- My Trips.
+
+## Important interface requirements
+
+Destination comparison must be easy to scan.
+
+Transport comparison must clearly distinguish cheapest, fastest and best overall options when supported.
+
+Alternative routes must have real maps, relevant photographs and cost implications.
+
+Alternative dates must clearly explain why they are being suggested.
+
+BudgetLock must be immediately understandable.
+
+Budget extensions must require explicit approval.
+
+The complete trip summary must display the total amount prominently.
+
+The itinerary must be readable and editable.
+
+The extension flow must be straightforward.
+
+Make all experiences responsive on desktop, tablet and mobile.
+
+Apply the nine design disciplines throughout implementation.
+
+Avoid generic AI-generated interfaces and unnecessary decoration.
+
+---
+
+# 15. SECURITY AND RELIABILITY
+
+Never:
+
+- Fabricate transport availability.
+- Fabricate ticket prices.
+- Fabricate accommodation availability.
+- Invent scenic routes.
+- Invent attraction photographs.
+- Invent weather conditions.
+- Invent crowd statistics.
+- Claim that an estimated price is a confirmed quote.
+- Automatically increase budgets.
+- Automatically replace user choices.
+- Claim an extension modified an existing reservation.
+- Collect booking payments through this feature.
+
+Show source and data freshness wherever relevant.
+
+Keep secrets on the backend.
+
+Use appropriate access restrictions.
+
+Handle API failures gracefully.
+
+If an integration is unavailable, label the relevant information as an estimate or unavailable.
+
+---
+
+# 16. ACCEPTANCE TESTING
+
+The following tests must pass.
+
+TEST 01:
+User can enter a budget and receive three to five suitable destination recommendations.
+
+TEST 02:
+User can compare at least three destinations.
+
+TEST 03:
+Destination comparison explains why each destination is recommended.
+
+TEST 04:
+User can select a preferred transport type.
+
+TEST 05:
+The system can compare available transport options.
+
+TEST 06:
+Round-trip expenses are calculated correctly.
+
+TEST 07:
+The user can explore suitable alternative scenic or adventure routes where supported.
+
+TEST 08:
+Alternative routes display genuine map information, additional time and cost.
+
+TEST 09:
+The user can receive alternative travel-date recommendations.
+
+TEST 10:
+Changing dates recalculates affected price and itinerary estimates.
+
+TEST 11:
+Changing a selection updates the trip budget immediately.
+
+TEST 12:
+An over-budget selection cannot be applied.
+
+TEST 13:
+The user can explicitly extend their approved budget.
+
+TEST 14:
+The revised budget and additional amount are recorded correctly.
+
+TEST 15:
+Emergency reserve is not silently spent on optional items.
+
+TEST 16:
+The complete trip summary calculates group and per-person costs correctly.
+
+TEST 17:
+The user can generate a best-fit itinerary using approved choices.
+
+TEST 18:
+The user can extend the trip by additional days.
+
+TEST 19:
+The extension recalculates accommodation, food, attractions, transport and total cost.
+
+TEST 20:
+The user can compare original and extended itineraries.
+
+TEST 21:
+The original itinerary is preserved until the revised itinerary is approved.
+
+TEST 22:
+All existing Yatra Wise modules continue functioning.
+
+TEST 23:
+All new modules work on mobile and desktop.
+
+TEST 24:
+Missing external API credentials do not crash the application.
+
+TEST 25:
+No fabricated live information is displayed.
+
+---
+
+# 17. DEVELOPMENT ORDER
+
+Implement in this order:
+
+PHASE 1:
+Destination suggestions and destination comparison.
+
+PHASE 2:
+Transport comparison and recommendation.
+
+PHASE 3:
+Scenic and adventure route discovery.
+
+PHASE 4:
+Smart alternative date recommendations.
+
+PHASE 5:
+Complete trip cost calculation.
+
+PHASE 6:
+BudgetLock and explicit budget extensions.
+
+PHASE 7:
+Best-fit itinerary generation.
+
+PHASE 8:
+Extend My Trip.
+
+PHASE 9:
+End-to-end integration and testing.
+
+Complete each phase by integrating its functionality into the shared application.
+
+Do not create disconnected feature demonstrations.
+
+Do not stop after designing interfaces.
+
+Implement actual application logic, data handling and interactions.
+
+---
+
+# FINAL MISSION
+
+Yatra Wise must help a traveller make every important travel decision through one connected system.
+
+The user should be able to:
+
+Discover destinations within their budget.
+
+Compare destinations.
+
+Compare transport.
+
+Choose scenic or adventure journeys.
+
+Find suitable alternative travel dates.
+
+Select activities, food and accommodation.
+
+See the exact impact of each choice on the estimated trip cost.
+
+Prevent unauthorised budget overruns.
+
+Explicitly extend their budget when they choose.
+
+Generate the best-fit itinerary.
+
+Extend their journey while recalculating the entire trip.
+
+The product must remain transparent about estimates, actual information and unavailable integrations.
+
+The platform is a travel planning and decision system, NOT a direct booking platform at this stage.
+
+Inspect the current Yatra Wise project first.
+
+Preserve existing functionality.
+
+Implement the complete upgrade in the existing application.
+
+Test the real user journey.
+
+Do not merely describe the solution or generate static mockups.
+
+BUILD THE ACTUAL FUNCTIONAL SYSTEM.
