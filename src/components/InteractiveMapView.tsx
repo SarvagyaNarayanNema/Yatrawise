@@ -1,8 +1,10 @@
 import {
+  APILoadingStatus,
   APIProvider,
   AdvancedMarker,
   Map as GoogleMap,
   InfoWindow,
+  useApiLoadingStatus,
   useMap,
   useMapsLibrary,
 } from '@vis.gl/react-google-maps';
@@ -133,6 +135,24 @@ function DayRouteOverlay({
   return null;
 }
 
+function isUsableMapsKey(value: unknown): value is string {
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  return trimmed.length > 10 && trimmed !== 'MY_GOOGLE_MAPS_API_KEY';
+}
+
+function MapsLoadingMonitor({ onAuthOrLoadFailure }: { onAuthOrLoadFailure: () => void }) {
+  const status = useApiLoadingStatus();
+
+  useEffect(() => {
+    if (status === APILoadingStatus.AUTH_FAILURE || status === APILoadingStatus.FAILED) {
+      onAuthOrLoadFailure();
+    }
+  }, [status, onAuthOrLoadFailure]);
+
+  return null;
+}
+
 export default function InteractiveMapView({
   catalogueVersion,
   selectedDestinationId,
@@ -143,11 +163,43 @@ export default function InteractiveMapView({
   onPlanDestination,
   onOpenEmergency,
 }: InteractiveMapViewProps) {
-  const mapsApiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
+  const buildMapsKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
+  const initialMapsKey = isUsableMapsKey(buildMapsKey) ? buildMapsKey.trim() : null;
+  const [resolvedMapsKey, setResolvedMapsKey] = useState<string | null>(initialMapsKey);
+  const [loadingRuntimeKey, setLoadingRuntimeKey] = useState<boolean>(initialMapsKey === null);
+  const [sdkLoadFailed, setSdkLoadFailed] = useState<boolean>(false);
   const [selectedDayNum, setSelectedDayNum] = useState<number>(1);
   const [pinFilter, setPinFilter] = useState<'all' | 'attraction' | 'meal'>('all');
   const [selectedPin, setSelectedPin] = useState<MapPinItem | null>(null);
   const [routeSummary, setRouteSummary] = useState('');
+
+  useEffect(() => {
+    if (initialMapsKey !== null) {
+      setResolvedMapsKey(initialMapsKey);
+      setLoadingRuntimeKey(false);
+      return;
+    }
+
+    let cancelled = false;
+    fetch('/api/client-config')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { googleMapsApiKey?: unknown } | null) => {
+        if (cancelled) return;
+        if (data && isUsableMapsKey(data.googleMapsApiKey)) {
+          setResolvedMapsKey(data.googleMapsApiKey.trim());
+        }
+      })
+      .catch(() => {
+        // Safe fallback to coordinate sidebar state if config endpoint is unreachable
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingRuntimeKey(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialMapsKey]);
 
   const allDestinations = useMemo(() => {
     void catalogueVersion;
@@ -203,7 +255,7 @@ export default function InteractiveMapView({
     return allPins.filter((p) => p.kind === pinFilter || p.kind === 'hub');
   }, [allPins, pinFilter]);
 
-  const hasValidMapsKey = Boolean(mapsApiKey && mapsApiKey.trim().length > 10 && !quotaExceeded);
+  const hasValidMapsKey = Boolean(resolvedMapsKey && !quotaExceeded && !sdkLoadFailed);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
@@ -383,8 +435,14 @@ export default function InteractiveMapView({
         {/* Right Primary Map Canvas */}
         <div className="lg:col-span-8">
           <div className="bg-white border border-[#E2DFD6] rounded-xl overflow-hidden h-[540px] lg:h-[640px] relative">
-            {hasValidMapsKey ? (
-              <APIProvider apiKey={mapsApiKey!} language="en" region="IN">
+            {loadingRuntimeKey ? (
+              <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#F7F6F2]">
+                <MapPin className="w-7 h-7 text-[#183B35]/70 mb-3 animate-pulse" />
+                <p className="text-sm text-[#5A635E]">Loading interactive map for {destination.name}…</p>
+              </div>
+            ) : hasValidMapsKey && resolvedMapsKey ? (
+              <APIProvider apiKey={resolvedMapsKey} language="en" region="IN">
+                <MapsLoadingMonitor onAuthOrLoadFailure={() => setSdkLoadFailed(true)} />
                 <GoogleMap
                   key={`${destination.id}-${safeDayNum}`}
                   defaultCenter={destination.coordinates}
@@ -443,8 +501,8 @@ export default function InteractiveMapView({
                   Interactive map temporarily paused
                 </h3>
                 <p className="text-sm text-[#5A635E] max-w-md mb-5 leading-relaxed">
-                  {quotaExceeded
-                    ? 'Google Maps demo key quota has been reached for this session. Verified coordinates and direct Google Maps links remain available in the stop list.'
+                  {quotaExceeded || sdkLoadFailed
+                    ? 'Google Maps demo key quota or domain authorization limit was reached for this session. Verified coordinates and direct Google Maps links remain available in the stop list.'
                     : 'Google Maps API key is not configured in this preview environment. All verified coordinates remain accessible in the sidebar.'}
                 </p>
                 <a

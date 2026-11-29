@@ -99,6 +99,18 @@ async function startServer() {
     });
   });
 
+  app.get('/api/client-config', (_req, res) => {
+    const rawKey = (
+      process.env.VITE_GOOGLE_MAPS_API_KEY ||
+      process.env.GOOGLE_MAPS_API_KEY ||
+      ''
+    ).trim();
+    const googleMapsApiKey =
+      rawKey && rawKey !== 'MY_GOOGLE_MAPS_API_KEY' && rawKey.length > 10 ? rawKey : null;
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ googleMapsApiKey });
+  });
+
   // Verified real-world Wikimedia Commons image proxy & resolver
   app.use('/api/media', createMediaProxyRouter());
 
